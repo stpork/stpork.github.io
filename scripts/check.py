@@ -153,6 +153,9 @@ for lang in ('en','ru'):
     release = json.loads((ROOT/'mdvu/data/release.json').read_text())
     comparison = json.loads((ROOT/'mdvu/data/comparison.json').read_text())
     if not section:
+        version_label = (f"The latest stable release is {release['version']}." if lang == 'en'
+                         else f"Последний стабильный релиз — {release['version']}.")
+        assert version_label in source, f'{rel}: stable release version is missing from the FAQ'
         windows_arrow = '↓' if 'windows-x86_64.msi' in release['packages'] else '↗'
         assert source.count('macOS · DMG ↓') == 2 and source.count('Windows · MSI '+windows_arrow) == 2
         assert 'Other versions · portable ZIPs' in source
