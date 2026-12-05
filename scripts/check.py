@@ -186,6 +186,9 @@ for lang in ('en','ru'):
     elif section=='performance/':
         assert all(p.get('displayName', p['name']) in source for p in comparison['products'])
         assert ('Быстродействие' if lang=='ru' else 'Performance') in source
+        assert (f"Производительность MDVu {current['version']}" if lang=='ru'
+                else f"MDVu {current['version']} benchmarks") in source
+        assert f"/commit/{current['commit']}" in source
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
         assert {a["id"] for a in cards}==gallery_ids
@@ -194,6 +197,7 @@ for lang in ('en','ru'):
         assert 'Source on GitHub' not in source
         assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
         assert 'class="image-dialog"' in source
+    assert not re.search(r'MDVu[^<\n]{0,20}\bpreview\b|\bpreview (?:verification|packages|results)\b|предварительн\w* сборк', source, re.I)
     assert '/mdvu/data/measurements.json' not in page.links
     assert all(removed not in source for removed in ['class="release"', 'class="enlarge"', 'proof-strip', 'size-section', 'measurement-cards', '37 × 2', 'warm scroll', 'тёплый скролл', 'Замеры', 'Less app.', 'Меньше лишнего.'])
     assert (ROOT/rel).stat().st_size < (170000 if section=='diagrams/' else 65000)
