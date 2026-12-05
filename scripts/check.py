@@ -156,6 +156,9 @@ for lang in ('en','ru'):
         version_label = (f"The latest stable release is {release['version']}." if lang == 'en'
                          else f"Последний стабильный релиз — {release['version']}.")
         assert version_label in source, f'{rel}: stable release version is missing from the FAQ'
+        mac_help = source.split('id="macos-first-launch"', 1)[1].split('</details>', 1)[0]
+        mac_command = 'xattr -dr com.apple.quarantine /Applications/mdvu.app'
+        assert f'<code>{mac_command}</code>' in mac_help and f'data-copy="{mac_command}"' in mac_help
         windows_arrow = '↓' if 'windows-x86_64.msi' in release['packages'] else '↗'
         assert source.count('macOS · DMG ↓') == 2 and source.count('Windows · MSI '+windows_arrow) == 2
         assert 'Other versions · portable ZIPs' in source
