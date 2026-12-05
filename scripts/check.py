@@ -3,6 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+import hashlib
 import json
 import re
 from datetime import date
@@ -39,6 +40,13 @@ for file in public_pages:
     assert re.findall(r"gtag\(\s*['\"]config['\"]\s*,\s*['\"]([^'\"]+)['\"]", source) == ['G-HHVQNXLXCP'], file
     assert "gtag('config', 'G-HHVQNXLXCP');" in head, file
 print(f'PASS Google tag: exactly once immediately after <head> on all {len(public_pages)} public pages')
+
+gallery = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())['cases']
+gallery_ids = {case['id'] for case in gallery}
+assert len(gallery_ids) == len(gallery)
+for case in gallery:
+    assert hashlib.sha256((ROOT/case['svg'].lstrip('/')).read_bytes()).hexdigest() == case['svgSha256']
+    assert hashlib.sha256(case['source'].encode()).hexdigest() == case['sourceSha256']
 
 seo_titles = set()
 seo_descriptions = set()
@@ -166,10 +174,10 @@ for lang in ('en','ru'):
         assert ('Быстродействие' if lang=='ru' else 'Performance') in source
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
-        assert len(cards)==73
-        assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==73
+        assert {a["id"] for a in cards}==gallery_ids
+        assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
-        assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==73
+        assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
         assert 'class="image-dialog"' in source
     assert '/mdvu/data/measurements.json' not in page.links
     assert all(removed not in source for removed in ['class="release"', 'class="enlarge"', 'proof-strip', 'size-section', 'measurement-cards', '37 × 2', 'warm scroll', 'тёплый скролл', 'Замеры', 'Less app.', 'Меньше лишнего.'])
@@ -310,4 +318,13 @@ assert matrix['schema']==4 and len(matrix['cases'])==73 and len(matrix['applicat
 for app in matrix['applications'].values():
     assert len(app['results'])==73 and sum(app['summary'].values())==73
     assert all(set(c['evidence'])=={'cold','warm'} for c in app['results'].values())
+assert {c['id'] for c in matrix['cases']} <= gallery_ids
+current = json.loads((ROOT/'mdvu/data/verification-2026-12-05.json').read_text())
+assert current['stage'] == 'preview'
+assert current['catalogue']['count'] == len(gallery)
+assert current['catalogue']['macOSVisible'] and current['windows']['catalogueCount'] == len(gallery)
+for phases in current['macOS']['measurements'].values():
+    for row in phases.values():
+        assert row['verifiedEof'] and 0 < row['ramAt8sMiB'] <= row['peakMiB']
+        assert 0 < row['ramAfterEofMiB'] <= row['peakMiB']
 print(f'PASS current study: {len(cells)}/192 verified single-document cells; 584 paired format outcomes')

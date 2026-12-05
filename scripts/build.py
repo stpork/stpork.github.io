@@ -22,6 +22,8 @@ GOOGLE_TAG = '''<!-- Google tag (gtag.js) -->
 </script>'''
 RELEASE_DATA = json.loads((ROOT/'mdvu/data/release.json').read_text())
 DIAGRAMS = json.loads((ROOT/'mdvu/data/diagram-compatibility.json').read_text())
+GALLERY = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())
+CURRENT = json.loads((ROOT/'mdvu/data/verification-2026-12-05.json').read_text())
 PRODUCTS = json.loads((ROOT/'mdvu/data/comparison.json').read_text())['products']
 REPORTED_RESULTS = {p['name']: p['reportedResults'] for p in PRODUCTS if 'reportedResults' in p}
 APP_LABELS = {p['name']: p.get('displayName', p['name']) for p in PRODUCTS}
@@ -81,12 +83,44 @@ def landing_comparison(lang):
         values = [f"{app['installedBytes']/1048576:.0f}",
                   f"{reported.get('ramMiB', light['memory']['medianMiBAt8s']):.0f}", seconds,
                   f'{rendered}/{len(DIAGRAMS["cases"])}']
-        rows.append('<tr><th scope="row">'+escape(display_name(name))+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
+        label = escape(display_name(name))
+        if name == 'MDVu':
+            measurements = CURRENT['macOS']['measurements']
+            values = [f"{CURRENT['macOS']['installedBytes']/1048576:.2f}",
+                      f"{measurements['light']['warm']['ramAt8sMiB']:.0f}",
+                      f"{measurements['diagram']['warm']['firstVisibleMs']/1000:.2f} "+t('s', 'с'),
+                      f'{rendered}/{len(DIAGRAMS["cases"])}']
+            label += '<small>'+escape(CURRENT['version'])+' '+t('preview', 'предварительная сборка')+'</small>'
+        rows.append('<tr><th scope="row">'+label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
     return ('<section class="landing-comparison" id="comparison" aria-labelledby="comparison-title">'
             '<h2 id="comparison-title">'+t('Comparison', 'Сравнение')+'</h2>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="'+t('Application comparison', 'Сравнение приложений')+'">'
             '<table class="landing-table"><thead><tr>'+''.join('<th scope="col"><strong>'+h+'</strong></th>' for h in headings)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
+            '<p class="comparison-note">'+t('MDVu measurements are from the December preview. The format column uses the original 73-example cross-app comparison.', 'Измерения MDVu сделаны на декабрьской предварительной сборке. В столбце форматов использовано исходное сравнение на 73 примерах.')+'</p>'
             '</section>')
+
+
+def current_observations(lang):
+    def t(en, ru): return ru if lang == 'ru' else en
+    data = CURRENT['macOS']
+    metrics = data['measurements']
+    heading = t('MDVu preview verification · 5 December 2026', 'Проверка предварительной сборки MDVu · 5 декабря 2026')
+    html = '<h2>'+heading+'</h2><p class="comparison-note">'+escape(data['machine'])+' · '+escape(CURRENT['version'])+' · <a href="'+REPO+'/commit/'+CURRENT['commit']+'">'+escape(CURRENT['commit'][:7])+'</a></p>'
+    html += '<p class="comparison-note">'+t('Installed Universal app: ', 'Установленное Universal-приложение: ')+f"{data['installedBytes']/1048576:.2f} MiB. "+t('Native diagram examples: ', 'Примеры диаграмм: ')+str(CURRENT['catalogue']['count'])+'/'+str(CURRENT['catalogue']['count'])+'.</p>'
+    labels = [t('Document / start', 'Документ / запуск'), t('First visible content · s', 'Первый видимый результат · с'), t('RAM at 7–8 s · MiB', 'RAM на 7–8-й с · МиБ'), t('RAM after EOF · MiB', 'RAM после конца файла · МиБ'), t('Pass peak · MiB', 'Пик прохода · МиБ')]
+    rows = []
+    for key, name in [('diagram','Mermaid'), ('light','Light'), ('complete','Complete'), ('heavy','Heavy')]:
+        for phase in ('cold','warm'):
+            row = metrics[key][phase]
+            phase_label = t('cold','холодный') if phase=='cold' else t('warm','тёплый')
+            timing = f"{row['firstVisibleMs']/1000:.3f}" if 'firstVisibleMs' in row else '—'
+            values = [timing, f"{row['ramAt8sMiB']:.1f}", f"{row['ramAfterEofMiB']:.1f}", f"{row['peakMiB']:.1f}"]
+            rows.append('<tr><th scope="row">'+name+' · '+phase_label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
+    html += '<div class="table-scroll" tabindex="0"><table class="performance-summary"><thead><tr>'+''.join('<th>'+v+'</th>' for v in labels)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
+    html += '<p class="comparison-note">'+t('Matching document hashes. Fresh processes, empty SVG cache for cold starts, populated cache for warm starts. RAM includes macOS-attributed WebKit and helper processes. After EOF is the median 5–10 seconds after reaching the final document marker. This series scrolls in the reader with overlapping viewports. Historical peaks used a native scroll helper on a different macOS version.', 'Контрольные суммы документов совпадают. Для холодного запуска — новый процесс и пустой кеш SVG, для тёплого — заполненный кеш. RAM включает процессы WebKit и службы, отнесённые macOS к приложению. После конца файла указана медиана за 5–10 секунд после достижения конечного маркера. В этой серии просмотр прокручивался участками с перекрытием. Исторический замер пика использовал нативную прокрутку на другой версии macOS.')+'</p>'
+    windows = CURRENT['windows']
+    html += '<p class="comparison-note">'+t(f"Windows x64: {windows['zipBytes']/1048576:.2f} MiB portable ZIP, {windows['msiBytes']/1048576:.2f} MiB MSI. Verified via RDP with native WebView2.", f"Windows x64: ZIP {windows['zipBytes']/1048576:.2f} МиБ, MSI {windows['msiBytes']/1048576:.2f} МиБ. Проверено через RDP в нативном WebView2.")+'</p>'
+    return html+'<div class="sources"><a href="/mdvu/data/verification-2026-12-05.json">'+t('Preview results (JSON)', 'Результаты предварительной сборки (JSON)')+' ↓</a></div>'
 
 
 def full_pass_observations(lang):
@@ -159,7 +193,7 @@ def full_pass_observations(lang):
     html += '<div class="sources"><a href="/mdvu/data/full-pass-performance.json">'+t('Every attempt (JSON)','Все попытки (JSON)')+' ↓</a><a href="/mdvu/data/BENCHMARK-PROTOCOL.md">'+t('Protocol','Методика')+' ↓</a></div>'
     verification = ROOT/'mdvu/data/verification-2026-10-19.json'
     if verification.exists():
-        return verified_observations(json.loads(verification.read_text()), lang) + '<details><summary>'+t('18 October archive · superseded RAM attribution', 'Архив 18 октября · прежний учёт RAM')+'</summary><p class="comparison-note">'+t('The current comparison above replaces these older size, startup and RAM observations. The older sampler used temporal attribution for WebKit and did not consistently count other application-owned XPC services; use the new responsible-PID measurements for RAM comparisons.', 'Новое сравнение выше заменяет прежние наблюдения размера, старта и RAM. Старый стенд относил WebKit по времени запуска и не всегда учитывал другие XPC-службы приложения; для сравнения RAM используйте новые измерения с системной атрибуцией владельца.')+'</p>'+html+'</details>'
+        return current_observations(lang) + verified_observations(json.loads(verification.read_text()), lang) + '<details><summary>'+t('18 October archive · superseded RAM attribution', 'Архив 18 октября · прежний учёт RAM')+'</summary><p class="comparison-note">'+t('The current comparison above replaces these older size, startup and RAM observations. The older sampler used temporal attribution for WebKit and did not consistently count other application-owned XPC services; use the new responsible-PID measurements for RAM comparisons.', 'Новое сравнение выше заменяет прежние наблюдения размера, старта и RAM. Старый стенд относил WebKit по времени запуска и не всегда учитывал другие XPC-службы приложения; для сравнения RAM используйте новые измерения с системной атрибуцией владельца.')+'</p>'+html+'</details>'
     return html
 
 
@@ -214,9 +248,8 @@ def diagram_preview(case, lang):
 
 def diagram_gallery(lang):
     def t(en, ru): return ru if lang == 'ru' else en
-    data = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())
     cards = []
-    for case in data['cases']:
+    for case in GALLERY['cases']:
         title = case['title'][lang]
         wide = ' diagram-wide' if case['width'] / case['height'] > 3.2 else ''
         code = '```' + case['language'] + '\n' + case['source'] + '\n```'
@@ -225,7 +258,7 @@ def diagram_gallery(lang):
 
 
 def diagram_demo(case_id, panel, lang):
-    case = next(c for c in json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())['cases'] if c['id'] == case_id)
+    case = next(c for c in GALLERY['cases'] if c['id'] == case_id)
     code = '```' + case['language'] + '\n' + case['source'] + '\n```'
     title = escape(case['title'][lang])
     return (f'<div class="demo-panel diagram-demo" id="panel-{panel}" role="tabpanel" aria-labelledby="tab-{panel}" tabindex="0">'
@@ -382,7 +415,8 @@ Euler’s identity: <span class="code-blue">$e^&#123;i\\pi&#125; + 1 = 0$</span>
         if section == 'performance':
             content = '<section class="section container" id="performance"><h1 class="page-title">'+heading+'</h1>'+full_pass_observations(lang)+diagram_comparison(lang)+'</section>'
         else:
-            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t('73 examples. Source on the left, SVG rendered by MDVu on the right.', '73 примера. Слева исходный код, справа SVG, отрисованный в MDVu.')+'</p></div>'+diagram_gallery(lang)+'</section>'
+            count = len(GALLERY['cases'])
+            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t(f'{count} examples from MDVu {CURRENT["version"]} preview, rendered locally with WebKit and verified in WebView2.', f'{count} примеров из предварительной сборки MDVu {CURRENT["version"]}, отрисованных локально в WebKit и проверенных в WebView2.')+'</p><p><a href="/mdvu/data/test-diagrams-current.md">'+t('Download the Markdown catalogue','Скачать каталог в Markdown')+' ↓</a></p><p>'+t('Open or drop standalone Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml), or Graphviz (.dot, .gv) sources. The offline PlantUML engine includes the built-in themes, C4 and ArchiMate. See the verification data for tested limits.', 'Открывайте или перетаскивайте файлы Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml) и Graphviz (.dot, .gv). Офлайн-движок PlantUML включает встроенные темы, C4 и ArchiMate. Проверенные ограничения перечислены в данных проверки.')+' <a href="/mdvu/data/verification-2026-12-05.json">'+t('Verification','Данные проверки')+'</a></p></div>'+diagram_gallery(lang)+'</section>'
         html = re.sub(r'(<main[^>]*>).*?(</main>)', lambda m: m[1]+content+m[2], html, flags=re.S)
         if section == 'performance':
             html = re.sub(r'<dialog .*?</dialog>', '', html, flags=re.S)

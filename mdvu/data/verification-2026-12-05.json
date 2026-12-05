@@ -1,0 +1,229 @@
+{
+  "version": "0.6.0",
+  "stage": "preview",
+  "commit": "4ec1ececb2656132f5c749f80c4bdb9e0c83d4b4",
+  "verifiedAt": "2026-12-05",
+  "catalogue": {
+    "count": 80,
+    "runtimeManifest": {
+      "compression": "Brotli / .br, quality 11, lgwin 24",
+      "packages": {
+        "@mermaid-js/mermaid-zenuml": "1.0.1",
+        "@plantuml/core": "1.2026.10",
+        "@viz-js/viz": "3.31.0",
+        "@zenuml/core": "4.15.2",
+        "elkjs": "0.12.2",
+        "esbuild": "0.28.2",
+        "katex": "0.19.1",
+        "mermaid": "12.4.1"
+      },
+      "stdlib": {
+        "c4": {
+          "version": "2.14.0",
+          "license": "MIT",
+          "url": "https://raw.githubusercontent.com/plantuml/plantuml/v1.2026.10/src/main/teavm/stdlib/c4.min.js",
+          "sha256": "455ba941efb5b1bed8de33dd2f55db53c7be0de7f86aabe04bcbc3d1024051e7"
+        },
+        "archimate": {
+          "version": "3.2.2",
+          "license": "MIT",
+          "url": "https://raw.githubusercontent.com/plantuml/plantuml/v1.2026.10/src/main/teavm/stdlib/archimate.min.js",
+          "sha256": "71474d49e5c0cbfa47d5f41c3fc7656f6715acb431678957d8e84e20564a1256"
+        }
+      },
+      "assets": {
+        "mermaid": {
+          "sourceBytes": 7389707,
+          "compressedBytes": 1456293,
+          "sha256": "dcdcc4ff41ae7896a8080f6f8d5d69daed152276891bd5ccac51b8921dd73b3a"
+        },
+        "plantuml": {
+          "sourceBytes": 5160993,
+          "compressedBytes": 1238249,
+          "sha256": "a8fb340a1495e25182e1c92fd859b562f49fd745951a6fac0a43f77632a41977"
+        },
+        "katex": {
+          "sourceBytes": 273081,
+          "compressedBytes": 63034,
+          "sha256": "da6c36258b59c91855c2eb871ac5c61375d8473963e4de9cb46f4ed40f6ae38f"
+        }
+      }
+    },
+    "fixtureSha256": "3bb085fb30016160b1765be5555fabc49a446f944c94ac11106e0d161db678a3",
+    "macOSVisible": true,
+    "plantUmlLimits": [
+      {
+        "directive": "@startditaa",
+        "status": "error"
+      },
+      {
+        "directive": "@startchronology",
+        "status": "error"
+      },
+      {
+        "directive": "@startfiles",
+        "status": "error"
+      },
+      {
+        "directive": "@startboard",
+        "status": "error"
+      },
+      {
+        "directive": "@startwire",
+        "status": "error"
+      },
+      {
+        "directive": "@startflow",
+        "status": "error"
+      },
+      {
+        "directive": "@starthcl",
+        "status": "error"
+      },
+      {
+        "directive": "@startbpm",
+        "status": "error"
+      },
+      {
+        "directive": "@startgit",
+        "status": "error"
+      },
+      {
+        "directive": "@startsudoku",
+        "status": "error"
+      },
+      {
+        "directive": "@startmath",
+        "status": "error"
+      },
+      {
+        "directive": "@startlatex",
+        "status": "error"
+      }
+    ],
+    "note": "The gallery includes grammar examples and selected layout, theme and standard-library examples. The native PlantUML TeaVM build has fewer factories than the Java distribution. Only the C4 and ArchiMate standard libraries and packaged themes are available offline."
+  },
+  "macOS": {
+    "machine": "Apple M1 · 8 GiB · macOS 27.2.1",
+    "observationsPerPhase": 1,
+    "binarySha256": "e6d9b12fb87985bca6fcc0be90dab99e88cc6898db219f2217381cc269ed6815",
+    "installedBytes": 7061607,
+    "measurements": {
+      "diagram": {
+        "cold": {
+          "document": "diagram-control.md",
+          "sourceSha256": "d537cc4ad3648c267450abad1e325aab712c1409781d2fd8d5cfdfc43660ea46",
+          "verifiedEof": true,
+          "steps": 3,
+          "ramAt8sMiB": 87.847,
+          "ramAfterEofMiB": 84.941,
+          "peakMiB": 240.661,
+          "firstVisibleMs": 1610.5,
+          "previousFrameMs": 1310.4,
+          "window": "{{392, 86}, {1095, 912}}"
+        },
+        "warm": {
+          "document": "diagram-control.md",
+          "sourceSha256": "d537cc4ad3648c267450abad1e325aab712c1409781d2fd8d5cfdfc43660ea46",
+          "verifiedEof": true,
+          "steps": 3,
+          "ramAt8sMiB": 100.3,
+          "ramAfterEofMiB": 87.488,
+          "peakMiB": 120.457,
+          "firstVisibleMs": 1548.3,
+          "previousFrameMs": 1498.3,
+          "window": "{{392, 86}, {1095, 912}}"
+        }
+      },
+      "light": {
+        "cold": {
+          "document": "common-test-light.md",
+          "sourceSha256": "ee007297552fa4a610332da70869687fa34c3a1f8cb0b36b00165168014dfde0",
+          "verifiedEof": true,
+          "steps": 64,
+          "ramAt8sMiB": 153.566,
+          "ramAfterEofMiB": 208.678,
+          "peakMiB": 485.755,
+          "firstVisibleMs": 1333.6,
+          "previousFrameMs": 1200.3,
+          "window": "{{403, 138}, {1095, 912}}"
+        },
+        "warm": {
+          "document": "common-test-light.md",
+          "sourceSha256": "ee007297552fa4a610332da70869687fa34c3a1f8cb0b36b00165168014dfde0",
+          "verifiedEof": true,
+          "steps": 64,
+          "ramAt8sMiB": 129.472,
+          "ramAfterEofMiB": 156.082,
+          "peakMiB": 459.364,
+          "firstVisibleMs": 1139.4,
+          "previousFrameMs": 1122.8,
+          "window": "{{485, 138}, {1095, 912}}"
+        }
+      },
+      "complete": {
+        "cold": {
+          "document": "test-complete.md",
+          "sourceSha256": "1758df456e7b9f3a1a0445d4f4c6ca9bd72ca6408dd0cb3a2d69e27cbcc662cd",
+          "verifiedEof": true,
+          "steps": 235,
+          "ramAt8sMiB": 151.41,
+          "ramAfterEofMiB": 256.38,
+          "peakMiB": 1075.945
+        },
+        "warm": {
+          "document": "test-complete.md",
+          "sourceSha256": "1758df456e7b9f3a1a0445d4f4c6ca9bd72ca6408dd0cb3a2d69e27cbcc662cd",
+          "verifiedEof": true,
+          "steps": 242,
+          "ramAt8sMiB": 166.067,
+          "ramAfterEofMiB": 227.239,
+          "peakMiB": 723.444
+        }
+      },
+      "heavy": {
+        "cold": {
+          "document": "test-heavy.md",
+          "sourceSha256": "7c0543f86ca09f1f43d6e2fd4d92e5a36ebb1eeaf652dbb4a01bcc10a4276f74",
+          "verifiedEof": true,
+          "steps": 939,
+          "ramAt8sMiB": 170.285,
+          "ramAfterEofMiB": 475.17,
+          "peakMiB": 1261.789
+        },
+        "warm": {
+          "document": "test-heavy.md",
+          "sourceSha256": "7c0543f86ca09f1f43d6e2fd4d92e5a36ebb1eeaf652dbb4a01bcc10a4276f74",
+          "verifiedEof": true,
+          "steps": 981,
+          "ramAt8sMiB": 220.285,
+          "ramAfterEofMiB": 567.991,
+          "peakMiB": 937.149
+        }
+      }
+    }
+  },
+  "windows": {
+    "platform": "Microsoft Windows 10 IoT Enterprise",
+    "sessionType": "RDP",
+    "fixtureCount": 40,
+    "catalogueCount": 80,
+    "extensions": [
+      "dot",
+      "gv",
+      "iuml",
+      "mermaid",
+      "mmd",
+      "plantuml",
+      "pu",
+      "puml",
+      "wsd",
+      "zenuml"
+    ],
+    "binarySha256": "04d8ddaf1ac430ead2b04146d5cc843dfb1e9d85f90a90aa9d505e082bbe7ec9",
+    "exeBytes": 5809152,
+    "zipBytes": 4290673,
+    "msiBytes": 4771840
+  },
+  "method": "Fresh process per trial and empty SVG cache when cold. Retain the operating system file cache. Use screen compositor presentation timestamps for first document/graph visibility on macOS, with preceding frame bounds. Start overlapping scroll steps after the initial eight seconds. Sum physical footprints attributed to the app by macOS every 200 ms. Report 5–10 seconds after the verified end of each document. Windows RDP measurements are correctness and package size only."
+}
