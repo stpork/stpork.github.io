@@ -41,9 +41,11 @@ for file in public_pages:
     assert "gtag('config', 'G-HHVQNXLXCP');" in head, file
 print(f'PASS Google tag: exactly once immediately after <head> on all {len(public_pages)} public pages')
 
-gallery = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())['cases']
+gallery_data = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())
+gallery = gallery_data['cases']
 gallery_ids = {case['id'] for case in gallery}
-current = json.loads((ROOT/'mdvu/data/verification-2026-12-05.json').read_text())
+current = json.loads((ROOT/'mdvu/data/verification-2026-12-06.json').read_text())
+verification_url = '/mdvu/data/verification-2026-12-06.json'
 assert len(gallery_ids) == len(gallery)
 for case in gallery:
     assert hashlib.sha256((ROOT/case['svg'].lstrip('/')).read_bytes()).hexdigest() == case['svgSha256']
@@ -111,7 +113,8 @@ for lang in ('en','ru'):
     if tuple(map(int, release_metadata['version'].split('.'))) >= (0, 5, 1):
         assert all(p['url'].startswith('https://github.com/stpork/mdvu/releases/latest/download/mdvu-')
                    for p in release_metadata['packages'].values())
-        assert '/releases/download/v' not in source, 'Download URLs must follow the latest release'
+        versioned_links = {link for link in page.links if '/releases/download/v' in link}
+        assert versioned_links <= {current['releaseManifest']}, 'Download URLs must follow the latest release'
     assert app['isAccessibleForFree'] and app['sameAs'] == 'https://github.com/stpork/mdvu'
     assert set(app['downloadUrl']) == {release_metadata['packages'][p]['url'] for p in ['macos.dmg', 'windows-x86_64.msi'] if p in release_metadata['packages']}
     assert len(app['featureList']) >= 3 and 'keywords' not in page.meta
@@ -189,6 +192,7 @@ for lang in ('en','ru'):
         assert (f"Производительность MDVu {current['version']}" if lang=='ru'
                 else f"MDVu {current['version']} benchmarks") in source
         assert f"/commit/{current['commit']}" in source
+        assert current['releaseManifest'] in page.links and verification_url in page.links
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
         assert {a["id"] for a in cards}==gallery_ids
@@ -197,6 +201,7 @@ for lang in ('en','ru'):
         assert 'Source on GitHub' not in source
         assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
         assert 'class="image-dialog"' in source
+        assert verification_url in page.links
     assert not re.search(r'MDVu[^<\n]{0,20}\bpreview\b|\bpreview (?:verification|packages|results)\b|предварительн\w* сборк', source, re.I)
     assert '/mdvu/data/measurements.json' not in page.links
     assert all(removed not in source for removed in ['class="release"', 'class="enlarge"', 'proof-strip', 'size-section', 'measurement-cards', '37 × 2', 'warm scroll', 'тёплый скролл', 'Замеры', 'Less app.', 'Меньше лишнего.'])
@@ -339,10 +344,24 @@ for app in matrix['applications'].values():
     assert len(app['results'])==73 and sum(app['summary'].values())==73
     assert all(set(c['evidence'])=={'cold','warm'} for c in app['results'].values())
 assert {c['id'] for c in matrix['cases']} <= gallery_ids
-assert current['stage'] == 'preview'
+assert current['stage'] == 'release'
+assert re.fullmatch('[0-9a-f]{40}', current['commit'])
+assert current['releaseManifest'] == f"https://github.com/stpork/mdvu/releases/download/v{current['version']}/release-manifest.json"
+assert len(current['packages']) == 6
+for suffix, package in current['packages'].items():
+    assert package['name'] == f"mdvu-{current['version']}-{suffix}"
+    assert package['bytes'] > 0 and re.fullmatch('[0-9a-f]{64}', package['sha256'])
+stable = json.loads((ROOT/'mdvu/data/release.json').read_text())
+if stable['version'] == current['version']:
+    assert {k: v['bytes'] for k, v in current['packages'].items()} == {k: v['bytes'] for k, v in stable['packages'].items()}
+assert all(gallery_data[key] == current['macOS'][key] for key in ('binarySha256', 'coreSha256'))
 assert current['catalogue']['count'] == len(gallery)
 assert hashlib.sha256((ROOT/'mdvu/data/test-diagrams-current.md').read_bytes()).hexdigest() == current['catalogue']['fixtureSha256']
 assert current['catalogue']['macOSVisible'] and current['windows']['catalogueCount'] == len(gallery)
+assert current['catalogue']['macOSVisibleCases'] == current['windows']['visibleCases'] == sorted(gallery_ids)
+assert current['windows']['zipBytes'] == current['packages']['windows-x86_64.zip']['bytes']
+assert current['windows']['msiBytes'] == current['packages']['windows-x86_64.msi']['bytes']
+assert re.fullmatch('[0-9a-f]{64}', current['windows']['binarySha256'])
 for result in current['macOS']['mermaidTiming'].values():
     observed = sorted(sample['firstVisibleMs'] for sample in result['samples'])
     assert len(observed) == 3

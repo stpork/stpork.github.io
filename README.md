@@ -46,7 +46,7 @@ Pull requests to `develop`/`main` and pushes to `develop` run the build and test
 
 `comparison.json` retains earlier versioned competitor/download facts; it is not the source for the landing table's installed sizes or timings. Raw recordings remain outside site assets.
 
-When publishing new verified gallery results, update the dated verification JSON and static SVG gallery, then synchronize the matching Markdown source from the app checkout.
+When publishing new verified gallery results, update the dated verification JSON and static SVG gallery, then synchronize the matching Markdown source from the app checkout. For published builds, record the release commit, manifest URL and package SHA-256 digests in the verification JSON.
 
 ```sh
 python3 scripts/sync-app-docs.py /path/to/mdvu
