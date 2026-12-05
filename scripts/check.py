@@ -170,8 +170,9 @@ for lang in ('en','ru'):
         latest_row = source.split('class="landing-table"', 1)[1].split('<tbody>', 1)[1].split('</tr>', 1)[0]
         mac = current['macOS']
         values = [f"{mac['installedBytes']/1048576:.2f}", f"{mac['measurements']['light']['warm']['ramAt8sMiB']:.0f}",
-                  f"{mac['mermaidTiming']['warm']['medianMs']/1000:.2f} "+('s' if lang=='en' else 'с'),
+                  f"{mac['mermaidTiming']['warm']['minMs']/1000:.1f} "+('s' if lang=='en' else 'с'),
                   f"{len(gallery)}/{len(gallery)}"]
+        assert f"<th scope=\"row\">MDVu<small>{current['version']}</small></th>" in latest_row
         assert re.findall(r'<td>([^<]*)</td>', latest_row) == values
         assert source.split('class="landing-table"', 1)[1].split('</thead>', 1)[0].count('<strong>') == 5
         assert source.index('id="comparison"') < source.index('id="why"')

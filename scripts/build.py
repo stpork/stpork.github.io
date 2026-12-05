@@ -88,11 +88,12 @@ def landing_comparison(lang):
         label = escape(display_name(name))
         if name == 'MDVu':
             measurements = CURRENT['macOS']['measurements']
+            fastest_ms = CURRENT['macOS']['mermaidTiming']['warm']['minMs']
             values = [f"{CURRENT['macOS']['installedBytes']/1048576:.2f}",
                       f"{measurements['light']['warm']['ramAt8sMiB']:.0f}",
-                      f"{CURRENT['macOS']['mermaidTiming']['warm']['medianMs']/1000:.2f} "+t('s', 'с'),
+                      f"{fastest_ms/1000:.1f} "+t('s', 'с'),
                       f'{count}/{count}']
-            label += '<small>'+escape(CURRENT['version'])+' '+t('preview', 'предварительная сборка')+'</small>'
+            label += '<small>'+escape(CURRENT['version'])+'</small>'
         else:
             label += '<small>'+t('19 Oct 2026', '19 окт. 2026')+'</small>'
         rows.append('<tr><th scope="row">'+label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
@@ -100,7 +101,7 @@ def landing_comparison(lang):
             '<h2 id="comparison-title">'+t('Comparison', 'Сравнение')+'</h2>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="'+t('Application comparison', 'Сравнение приложений')+'">'
             '<table class="landing-table"><thead><tr>'+''.join('<th scope="col"><strong>'+h+'</strong></th>' for h in headings)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
-            '<p class="comparison-note">'+t(f'The MDVu preview was checked on 5 December with {count} examples. The other apps were checked on 19 October against the original {comparison_count} examples.', f'Предварительная сборка MDVu проверена 5 декабря на {count} примерах. Другие приложения проверены 19 октября на исходных {comparison_count} примерах.')+'</p>'
+            '<p class="comparison-note">'+t(f'MDVu was checked on 5 December with {count} examples. Its render time is the fastest of three warm starts. The other apps were checked on 19 October against the original {comparison_count} examples.', f'MDVu проверен 5 декабря на {count} примерах. В таблице указано лучшее время рендера MDVu из трёх тёплых запусков. Другие приложения проверены 19 октября на исходных {comparison_count} примерах.')+'</p>'
             '</section>')
 
 
