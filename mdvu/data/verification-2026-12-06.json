@@ -1,0 +1,482 @@
+{
+  "version": "0.6.0",
+  "stage": "release",
+  "commit": "4e7a4aa3aa9e771243dff5e708452536fb2fd7b5",
+  "verifiedAt": "2026-12-06",
+  "releaseManifest": "https://github.com/stpork/mdvu/releases/download/v0.6.0/release-manifest.json",
+  "packages": {
+    "macos.dmg": {
+      "name": "mdvu-0.6.0-macos.dmg",
+      "bytes": 5127672,
+      "sha256": "c5038ab7727f3b36bbcc92a41ad7e61f7553b07e733acdbbc5c5b7716f1b5c07"
+    },
+    "macos-arm64.zip": {
+      "name": "mdvu-0.6.0-macos-arm64.zip",
+      "bytes": 3705441,
+      "sha256": "0ea0f38be1dc5ff7d3b5cb2388f14b593e1ef6c8fb98eb1fb9610e0ab6a1306d"
+    },
+    "macos-universal.zip": {
+      "name": "mdvu-0.6.0-macos-universal.zip",
+      "bytes": 4667041,
+      "sha256": "608aad0c6fbe6a463c32eac27a2261e782ad0a8f7d1298b1341aa6d1c01974fc"
+    },
+    "macos-x86_64.zip": {
+      "name": "mdvu-0.6.0-macos-x86_64.zip",
+      "bytes": 3800378,
+      "sha256": "ceacbac072ed99505b7893877654c2682bc016b7bd4e1e258434d9a436f65a83"
+    },
+    "windows-x86_64.msi": {
+      "name": "mdvu-0.6.0-windows-x86_64.msi",
+      "bytes": 4780032,
+      "sha256": "3a470aeaae519de81b28f0636d85ed5f5f281cc2d51a2640dc8023109585a4d5"
+    },
+    "windows-x86_64.zip": {
+      "name": "mdvu-0.6.0-windows-x86_64.zip",
+      "bytes": 4338733,
+      "sha256": "204e3a69fa275296b75a9561e00644237b13501dd8c4c22a462d5084d5b3ea12"
+    }
+  },
+  "ci": "https://github.com/stpork/mdvu/actions/runs/47534218131",
+  "catalogue": {
+    "count": 80,
+    "runtimeManifest": {
+      "compression": "Brotli / .br, quality 11, lgwin 24",
+      "packages": {
+        "@mermaid-js/mermaid-zenuml": "1.0.1",
+        "@plantuml/core": "1.2026.10",
+        "@viz-js/viz": "3.31.0",
+        "@zenuml/core": "4.15.2",
+        "elkjs": "0.12.2",
+        "esbuild": "0.28.2",
+        "katex": "0.19.1",
+        "mermaid": "12.4.1"
+      },
+      "stdlib": {
+        "c4": {
+          "version": "2.14.0",
+          "license": "MIT",
+          "url": "https://raw.githubusercontent.com/plantuml/plantuml/v1.2026.10/src/main/teavm/stdlib/c4.min.js",
+          "sha256": "455ba941efb5b1bed8de33dd2f55db53c7be0de7f86aabe04bcbc3d1024051e7"
+        },
+        "archimate": {
+          "version": "3.2.2",
+          "license": "MIT",
+          "url": "https://raw.githubusercontent.com/plantuml/plantuml/v1.2026.10/src/main/teavm/stdlib/archimate.min.js",
+          "sha256": "71474d49e5c0cbfa47d5f41c3fc7656f6715acb431678957d8e84e20564a1256"
+        }
+      },
+      "assets": {
+        "mermaid": {
+          "sourceBytes": 7389707,
+          "compressedBytes": 1456293,
+          "sha256": "dcdcc4ff41ae7896a8080f6f8d5d69daed152276891bd5ccac51b8921dd73b3a"
+        },
+        "plantuml": {
+          "sourceBytes": 5161258,
+          "compressedBytes": 1238024,
+          "sha256": "cc48159100846d3473d4f154bfc4c9b669a97d752cfdc7c41949916de3463534"
+        },
+        "katex": {
+          "sourceBytes": 273081,
+          "compressedBytes": 63034,
+          "sha256": "da6c36258b59c91855c2eb871ac5c61375d8473963e4de9cb46f4ed40f6ae38f"
+        }
+      }
+    },
+    "fixtureSha256": "3bb085fb30016160b1765be5555fabc49a446f944c94ac11106e0d161db678a3",
+    "macOSVisible": true,
+    "macOSVisibleCases": [
+      "D001",
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D012",
+      "D013",
+      "D014",
+      "D015",
+      "D016",
+      "D017",
+      "D018",
+      "D020",
+      "D021",
+      "D022",
+      "D023",
+      "D024",
+      "D025",
+      "D027",
+      "D028",
+      "D029",
+      "D030",
+      "D031",
+      "D032",
+      "D033",
+      "D034",
+      "D035",
+      "D036",
+      "D038",
+      "D039",
+      "D040",
+      "D041",
+      "D042",
+      "D043",
+      "D044",
+      "D045",
+      "D046",
+      "D047",
+      "D048",
+      "D049",
+      "D050",
+      "D051",
+      "D052",
+      "D053",
+      "D054",
+      "D055",
+      "D057",
+      "D059",
+      "D060",
+      "D063",
+      "D065",
+      "D075",
+      "D076",
+      "D077",
+      "D078",
+      "D079",
+      "D080",
+      "D090",
+      "D091",
+      "D092",
+      "D093",
+      "D100",
+      "D101",
+      "D102",
+      "D103",
+      "D104",
+      "D105",
+      "D106",
+      "D110",
+      "D111",
+      "D112",
+      "D113",
+      "D114",
+      "D115"
+    ],
+    "plantUmlLimits": [
+      {
+        "directive": "@startditaa",
+        "status": "error"
+      },
+      {
+        "directive": "@startchronology",
+        "status": "error"
+      },
+      {
+        "directive": "@startfiles",
+        "status": "error"
+      },
+      {
+        "directive": "@startboard",
+        "status": "error"
+      },
+      {
+        "directive": "@startwire",
+        "status": "error"
+      },
+      {
+        "directive": "@startflow",
+        "status": "error"
+      },
+      {
+        "directive": "@starthcl",
+        "status": "error"
+      },
+      {
+        "directive": "@startbpm",
+        "status": "error"
+      },
+      {
+        "directive": "@startgit",
+        "status": "error"
+      },
+      {
+        "directive": "@startsudoku",
+        "status": "error"
+      },
+      {
+        "directive": "@startmath",
+        "status": "error"
+      },
+      {
+        "directive": "@startlatex",
+        "status": "error"
+      }
+    ],
+    "note": "The gallery includes grammar examples and selected layout, theme and standard-library examples. The native PlantUML TeaVM build has fewer factories than the Java distribution. Only the C4 and ArchiMate standard libraries and packaged themes are available offline."
+  },
+  "macOS": {
+    "machine": "Apple M1 · 8 GiB · macOS 27.2.1",
+    "observationsPerPhase": 1,
+    "binarySha256": "f439b24102fab280f82f2fc9f96d788a556f1d7d98c64677bf3057d0f746c6fb",
+    "coreSha256": "4909c68518559c0f8f60625dc39d481d420ba19936ab4bba184e3fd5eee8cdba",
+    "installedBytes": 7010365,
+    "measurements": {
+      "diagram": {
+        "cold": {
+          "document": "diagram-control.md",
+          "sourceSha256": "d537cc4ad3648c267450abad1e325aab712c1409781d2fd8d5cfdfc43660ea46",
+          "verifiedEof": true,
+          "steps": 3,
+          "ramAt8sMiB": 95.425,
+          "ramAfterEofMiB": 94.785,
+          "peakMiB": 240.645,
+          "firstVisibleMs": 877.6,
+          "previousFrameMs": 810.9,
+          "window": "{{392, 86}, {1095, 912}}"
+        },
+        "warm": {
+          "document": "diagram-control.md",
+          "sourceSha256": "d537cc4ad3648c267450abad1e325aab712c1409781d2fd8d5cfdfc43660ea46",
+          "verifiedEof": true,
+          "steps": 3,
+          "ramAt8sMiB": 79.332,
+          "ramAfterEofMiB": 78.91,
+          "peakMiB": 102.894,
+          "firstVisibleMs": 642.7,
+          "previousFrameMs": 626.1,
+          "window": "{{392, 86}, {1095, 912}}"
+        }
+      },
+      "light": {
+        "cold": {
+          "document": "common-test-light.md",
+          "sourceSha256": "ee007297552fa4a610332da70869687fa34c3a1f8cb0b36b00165168014dfde0",
+          "verifiedEof": true,
+          "steps": 64,
+          "ramAt8sMiB": 124.863,
+          "ramAfterEofMiB": 157.208,
+          "peakMiB": 480.301,
+          "firstVisibleMs": 708.5,
+          "previousFrameMs": 691.9,
+          "window": "{{392, 86}, {1095, 912}}"
+        },
+        "warm": {
+          "document": "common-test-light.md",
+          "sourceSha256": "ee007297552fa4a610332da70869687fa34c3a1f8cb0b36b00165168014dfde0",
+          "verifiedEof": true,
+          "steps": 64,
+          "ramAt8sMiB": 125.457,
+          "ramAfterEofMiB": 158.88,
+          "peakMiB": 478.333,
+          "firstVisibleMs": 640.0,
+          "previousFrameMs": 623.4,
+          "window": "{{392, 86}, {1095, 912}}"
+        }
+      },
+      "complete": {
+        "cold": {
+          "document": "test-complete.md",
+          "sourceSha256": "1758df456e7b9f3a1a0445d4f4c6ca9bd72ca6408dd0cb3a2d69e27cbcc662cd",
+          "verifiedEof": true,
+          "steps": 236,
+          "ramAt8sMiB": 147.254,
+          "ramAfterEofMiB": 257.708,
+          "peakMiB": 1051.835
+        },
+        "warm": {
+          "document": "test-complete.md",
+          "sourceSha256": "1758df456e7b9f3a1a0445d4f4c6ca9bd72ca6408dd0cb3a2d69e27cbcc662cd",
+          "verifiedEof": true,
+          "steps": 243,
+          "ramAt8sMiB": 176.441,
+          "ramAfterEofMiB": 233.614,
+          "peakMiB": 684.803
+        }
+      },
+      "heavy": {
+        "cold": {
+          "document": "test-heavy.md",
+          "sourceSha256": "7c0543f86ca09f1f43d6e2fd4d92e5a36ebb1eeaf652dbb4a01bcc10a4276f74",
+          "verifiedEof": true,
+          "steps": 968,
+          "ramAt8sMiB": 177.129,
+          "ramAfterEofMiB": 585.054,
+          "peakMiB": 1247.462
+        },
+        "warm": {
+          "document": "test-heavy.md",
+          "sourceSha256": "7c0543f86ca09f1f43d6e2fd4d92e5a36ebb1eeaf652dbb4a01bcc10a4276f74",
+          "verifiedEof": true,
+          "steps": 980,
+          "ramAt8sMiB": 286.817,
+          "ramAfterEofMiB": 608.225,
+          "peakMiB": 1003.82
+        }
+      }
+    },
+    "mermaidTiming": {
+      "cold": {
+        "medianMs": 877.6,
+        "minMs": 876.7,
+        "maxMs": 970.2,
+        "samples": [
+          {
+            "firstVisibleMs": 877.6,
+            "previousFrameMs": 810.9,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 970.2,
+            "previousFrameMs": 853.5,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 876.7,
+            "previousFrameMs": 810.0,
+            "window": "{{392, 86}, {1095, 912}}"
+          }
+        ]
+      },
+      "warm": {
+        "medianMs": 602.7,
+        "minMs": 594.7,
+        "maxMs": 642.7,
+        "samples": [
+          {
+            "firstVisibleMs": 642.7,
+            "previousFrameMs": 626.1,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 602.7,
+            "previousFrameMs": 586.1,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 594.7,
+            "previousFrameMs": 578.0,
+            "window": "{{392, 86}, {1095, 912}}"
+          }
+        ]
+      }
+    },
+    "noDocument": {
+      "ramMiB": 90.098,
+      "peakMiB": 94.317,
+      "windowSeconds": [
+        30,
+        40
+      ]
+    }
+  },
+  "windows": {
+    "platform": "Microsoft Windows 10 IoT Enterprise",
+    "sessionType": "RDP",
+    "fixtureCount": 41,
+    "catalogueCount": 80,
+    "visibleCases": [
+      "D001",
+      "D002",
+      "D003",
+      "D004",
+      "D005",
+      "D006",
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D012",
+      "D013",
+      "D014",
+      "D015",
+      "D016",
+      "D017",
+      "D018",
+      "D020",
+      "D021",
+      "D022",
+      "D023",
+      "D024",
+      "D025",
+      "D027",
+      "D028",
+      "D029",
+      "D030",
+      "D031",
+      "D032",
+      "D033",
+      "D034",
+      "D035",
+      "D036",
+      "D038",
+      "D039",
+      "D040",
+      "D041",
+      "D042",
+      "D043",
+      "D044",
+      "D045",
+      "D046",
+      "D047",
+      "D048",
+      "D049",
+      "D050",
+      "D051",
+      "D052",
+      "D053",
+      "D054",
+      "D055",
+      "D057",
+      "D059",
+      "D060",
+      "D063",
+      "D065",
+      "D075",
+      "D076",
+      "D077",
+      "D078",
+      "D079",
+      "D080",
+      "D090",
+      "D091",
+      "D092",
+      "D093",
+      "D100",
+      "D101",
+      "D102",
+      "D103",
+      "D104",
+      "D105",
+      "D106",
+      "D110",
+      "D111",
+      "D112",
+      "D113",
+      "D114",
+      "D115"
+    ],
+    "extensions": [
+      "dot",
+      "gv",
+      "iuml",
+      "mermaid",
+      "mmd",
+      "plantuml",
+      "pu",
+      "puml",
+      "wsd",
+      "zenuml"
+    ],
+    "binarySha256": "af9b03f6b9ecb6f81035cbbef166c8696798e848f32c653460672063e01a0189",
+    "exeBytes": 5817856,
+    "zipBytes": 4338733,
+    "msiBytes": 4780032
+  },
+  "method": "Fresh process per trial and empty SVG cache when cold. Retain the operating system file cache. Use screen compositor presentation timestamps for first document/graph visibility on macOS, with preceding frame bounds. Start overlapping scroll steps after the initial eight seconds. Sum physical footprints attributed to the app by macOS every 200 ms. Report 5–10 seconds after the verified end of each document. Windows RDP measurements are correctness and package size only. The Mermaid first-visible comparison uses three observations per cache state at matching window geometry, with sample-level frame bounds. RAM values are from a single pass per cache state. The file-open dialog reports the median from 30 to 40 seconds. Use the published macOS Universal and Windows x64 ZIPs verified against the release manifest. Check all catalogue SVGs in both scroll directions on both platforms and export the static gallery from WebKit."
+}
