@@ -46,7 +46,7 @@ Pull requests to `develop`/`main` and pushes to `develop` run the build and test
 
 `comparison.json` retains earlier versioned competitor/download facts; it is not the source for the landing table's installed sizes or timings. Raw recordings remain outside site assets.
 
-After app documentation or verified results change, synchronize them from the local checkout:
+When publishing new verified gallery results, update the dated verification JSON and static SVG gallery, then synchronize the matching Markdown source from the app checkout.
 
 ```sh
 python3 scripts/sync-app-docs.py /path/to/mdvu
@@ -54,4 +54,4 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-The sync copies the local benchmark protocol and diagram fixture, rewriting relative links in downloadable Markdown so they resolve on the website. Existing versioned results retain their recorded values. Update both language variants together; no local editing step publishes the site.
+The sync updates `mdvu/data/test-diagrams-current.md`, which the gallery offers as a download. The comparison links to the original 73-case `mdvu/data/test-diagrams.md`. The site checks both source hashes against the corresponding verification records. Use `--historical-protocol` only when restoring the archived benchmark protocol from its original evidence checkout. Update both language variants together.

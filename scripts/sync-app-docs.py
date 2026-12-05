@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Copy the local benchmark protocol and diagram fixture, fixing document links."""
+"""Sync the current diagram fixture and optionally rebuild historical protocol links."""
+import argparse
 from pathlib import Path
 import re
-import sys
 from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,8 +19,7 @@ ALIASES = {
 LINK = re.compile(r'(\]\()([^\s)]+)(\))')
 
 
-def sync(source):
-    source = source.resolve(strict=True)
+def sync_historical_protocol(source):
     output = ROOT/'mdvu/data'
     copied = set()
 
@@ -38,8 +37,10 @@ def sync(source):
                 if ref.scheme or not ref.path:
                     return match[0]
                 target = (file.parent/unquote(ref.path)).resolve(strict=True)
-                # Original fixtures in the historical report remain repository references.
-                if 'fixtures' in target.parts and target.name != 'test-diagrams.md':
+                # The historical matrix already stores its exact diagram fixture.
+                if target == source/'tests/fixtures/test-diagrams.md':
+                    url = 'test-diagrams.md'
+                elif 'fixtures' in target.parts:
                     url = 'https://github.com/stpork/mdvu/blob/develop/'+target.relative_to(source).as_posix()
                 else:
                     url = copy(target)
@@ -50,12 +51,19 @@ def sync(source):
         return name
 
     copy(source/'test-results/benchmarks/PROTOCOL.md')
-    copy(source/'tests/fixtures/test-diagrams.md')
     (ROOT/'mdvu/BENCHMARK-PROTOCOL.md').write_bytes((output/'BENCHMARK-PROTOCOL.md').read_bytes())
-    print(f'Synced {len(copied)} documentation/evidence files from {source}')
+    print(f'Synced {len(copied)} historical protocol/evidence files from {source}')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        raise SystemExit('Usage: python3 scripts/sync-app-docs.py /path/to/mdvu')
-    sync(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path, help='MDVu application checkout')
+    parser.add_argument('--historical-protocol', action='store_true',
+                        help='Also import the archived benchmark protocol from a checkout with the original evidence')
+    args = parser.parse_args()
+    source = args.source.resolve(strict=True)
+    if args.historical_protocol:
+        sync_historical_protocol(source)
+    fixture = source/'tests/fixtures/test-diagrams.md'
+    (ROOT/'mdvu/data/test-diagrams-current.md').write_bytes(fixture.read_bytes())
+    print(f'Synced the current diagram fixture from {source}')

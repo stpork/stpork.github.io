@@ -84,7 +84,9 @@ class DownloadButtonsTests(unittest.TestCase):
                         self.assertEqual(html.count(f'href="{mac}" download'), 2)
                         self.assertEqual(html.count(f'href="{windows}" download'), 2)
                         self.assertNotIn('/releases/download/v', html)
-                        self.assertIn('latest stable release' if lang == 'en' else 'последний стабильный релиз', html)
+                        version_label = (f'The latest stable release is {version}.' if lang == 'en'
+                                         else f'Последний стабильный релиз — {version}.')
+                        self.assertIn(version_label, html)
 
     def test_hero_links_to_releases_and_does_not_invent_msi(self):
         with patch.dict(build.page.__globals__, WINDOWS=None):

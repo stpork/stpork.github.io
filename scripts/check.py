@@ -153,6 +153,9 @@ for lang in ('en','ru'):
     release = json.loads((ROOT/'mdvu/data/release.json').read_text())
     comparison = json.loads((ROOT/'mdvu/data/comparison.json').read_text())
     if not section:
+        version_label = (f"The latest stable release is {release['version']}." if lang == 'en'
+                         else f"Последний стабильный релиз — {release['version']}.")
+        assert version_label in source, f'{rel}: stable release version is missing from the FAQ'
         windows_arrow = '↓' if 'windows-x86_64.msi' in release['packages'] else '↗'
         assert source.count('macOS · DMG ↓') == 2 and source.count('Windows · MSI '+windows_arrow) == 2
         assert 'Other versions · portable ZIPs' in source
@@ -323,12 +326,14 @@ assert handled==full.get('handledAppFixturePhaseCells',len(cells))
 assert full['status'] != 'complete' or handled==192
 matrix=json.loads((ROOT/'mdvu/data/diagram-compatibility.json').read_text())
 assert matrix['schema']==4 and len(matrix['cases'])==73 and len(matrix['applications'])==8
+assert hashlib.sha256((ROOT/'mdvu/data/test-diagrams.md').read_bytes()).hexdigest() == matrix['documentSha256']
 for app in matrix['applications'].values():
     assert len(app['results'])==73 and sum(app['summary'].values())==73
     assert all(set(c['evidence'])=={'cold','warm'} for c in app['results'].values())
 assert {c['id'] for c in matrix['cases']} <= gallery_ids
 assert current['stage'] == 'preview'
 assert current['catalogue']['count'] == len(gallery)
+assert hashlib.sha256((ROOT/'mdvu/data/test-diagrams-current.md').read_bytes()).hexdigest() == current['catalogue']['fixtureSha256']
 assert current['catalogue']['macOSVisible'] and current['windows']['catalogueCount'] == len(gallery)
 for result in current['macOS']['mermaidTiming'].values():
     observed = sorted(sample['firstVisibleMs'] for sample in result['samples'])
