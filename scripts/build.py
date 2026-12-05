@@ -109,8 +109,9 @@ def current_observations(lang):
     def t(en, ru): return ru if lang == 'ru' else en
     data = CURRENT['macOS']
     metrics = data['measurements']
-    heading = t('MDVu preview verification · 5 December 2026', 'Проверка предварительной сборки MDVu · 5 декабря 2026')
-    html = '<h2>'+heading+'</h2><p class="comparison-note">'+escape(data['machine'])+' · '+escape(CURRENT['version'])+' · <a href="'+REPO+'/commit/'+CURRENT['commit']+'">'+escape(CURRENT['commit'][:7])+'</a></p>'
+    version = escape(CURRENT['version'])
+    heading = t(f'MDVu {version} benchmarks · 5 December 2026', f'Производительность MDVu {version} · 5 декабря 2026')
+    html = '<h2>'+heading+'</h2><p class="comparison-note">'+escape(data['machine'])+' · '+t('Tested commit', 'Проверенный коммит')+' <a href="'+REPO+'/commit/'+CURRENT['commit']+'">'+escape(CURRENT['commit'][:7])+'</a></p>'
     html += '<p class="comparison-note">'+t('Installed Universal app: ', 'Установленное Universal-приложение: ')+f"{data['installedBytes']/1048576:.2f} MiB. "+t('Native diagram examples: ', 'Примеры диаграмм: ')+str(CURRENT['catalogue']['count'])+'/'+str(CURRENT['catalogue']['count'])+'.</p>'
     labels = [t('Document / start', 'Документ / запуск'), t('First visible content · s', 'Первый видимый результат · с'), t('RAM at 7–8 s · MiB', 'RAM на 7–8-й с · МиБ'), t('RAM after EOF · MiB', 'RAM после конца файла · МиБ'), t('Pass peak · MiB', 'Пик прохода · МиБ')]
     rows = []
@@ -133,10 +134,10 @@ def current_observations(lang):
     empty = data['noDocument']
     html += '<p class="comparison-note">'+t(f"System Open dialog: {empty['ramMiB']:.1f} MiB median at 30–40 seconds.", f"Системный диалог открытия: медиана {empty['ramMiB']:.1f} МиБ на 30–40-й секунде.")+'</p>'
     archives = data['ciPackages']
-    html += '<p class="comparison-note">'+t(f"macOS preview packages from CI: {archives['dmgBytes']/1048576:.2f} MiB DMG, {archives['universalZipBytes']/1048576:.2f} MiB Universal ZIP.", f"Пакеты macOS для предварительной сборки из CI: DMG {archives['dmgBytes']/1048576:.2f} МиБ, Universal ZIP {archives['universalZipBytes']/1048576:.2f} МиБ.")+'</p>'
+    html += '<p class="comparison-note">'+t(f"macOS packages from the tested CI build (MiB): DMG {archives['dmgBytes']/1048576:.2f}, Universal ZIP {archives['universalZipBytes']/1048576:.2f}.", f"Пакеты macOS из проверенной сборки CI (МиБ): DMG {archives['dmgBytes']/1048576:.2f}, Universal ZIP {archives['universalZipBytes']/1048576:.2f}.")+'</p>'
     windows = CURRENT['windows']
     html += '<p class="comparison-note">'+t(f"Windows x64: {windows['zipBytes']/1048576:.2f} MiB portable ZIP, {windows['msiBytes']/1048576:.2f} MiB MSI. Verified via RDP with native WebView2 on {windows['fixtureCount']} documents and {windows['catalogueCount']} examples.", f"Windows x64: ZIP {windows['zipBytes']/1048576:.2f} МиБ, MSI {windows['msiBytes']/1048576:.2f} МиБ. Проверено через RDP в WebView2 на {windows['fixtureCount']} документах и {windows['catalogueCount']} примерах.")+'</p>'
-    return html+'<div class="sources"><a href="/mdvu/data/verification-2026-12-05.json">'+t('Preview results (JSON)', 'Результаты предварительной сборки (JSON)')+' ↓</a></div>'
+    return html+'<div class="sources"><a href="/mdvu/data/verification-2026-12-05.json">'+t('Verification results (JSON)', 'Результаты проверки (JSON)')+' ↓</a></div>'
 
 
 def full_pass_observations(lang):
@@ -438,7 +439,8 @@ Euler’s identity: <span class="code-blue">$e^&#123;i\\pi&#125; + 1 = 0$</span>
             content = '<section class="section container" id="performance"><h1 class="page-title">'+heading+'</h1>'+full_pass_observations(lang)+diagram_comparison(lang)+'</section>'
         else:
             count = len(GALLERY['cases'])
-            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t(f'{count} examples from MDVu {CURRENT["version"]} preview, rendered locally with WebKit and verified in WebView2.', f'{count} примеров из предварительной сборки MDVu {CURRENT["version"]}, отрисованных локально в WebKit и проверенных в WebView2.')+'</p><p><a href="/mdvu/data/test-diagrams-current.md">'+t('Download the Markdown catalogue','Скачать каталог в Markdown')+' ↓</a></p><p>'+t('Open or drop standalone Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml), or Graphviz (.dot, .gv) sources. The offline PlantUML engine includes the built-in themes, C4 and ArchiMate. See the verification data for tested limits.', 'Открывайте или перетаскивайте файлы Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml) и Graphviz (.dot, .gv). Офлайн-движок PlantUML включает встроенные темы, C4 и ArchiMate. Проверенные ограничения перечислены в данных проверки.')+' <a href="/mdvu/data/verification-2026-12-05.json">'+t('Verification','Данные проверки')+'</a></p></div>'+diagram_gallery(lang)+'</section>'
+            version = escape(CURRENT['version'])
+            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t(f'{count} examples for MDVu {version}, rendered locally with WebKit and verified in WebView2.', f'{count} примеров для MDVu {version}, отрисованных локально в WebKit и проверенных в WebView2.')+'</p><p><a href="/mdvu/data/test-diagrams-current.md">'+t('Download the Markdown catalogue','Скачать каталог в Markdown')+' ↓</a></p><p>'+t('Open or drop standalone Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml), or Graphviz (.dot, .gv) sources. The offline PlantUML engine includes the built-in themes, C4 and ArchiMate. See the verification data for tested limits.', 'Открывайте или перетаскивайте файлы Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml) и Graphviz (.dot, .gv). Офлайн-движок PlantUML включает встроенные темы, C4 и ArchiMate. Проверенные ограничения перечислены в данных проверки.')+' <a href="/mdvu/data/verification-2026-12-05.json">'+t('Verification','Данные проверки')+'</a></p></div>'+diagram_gallery(lang)+'</section>'
         html = re.sub(r'(<main[^>]*>).*?(</main>)', lambda m: m[1]+content+m[2], html, flags=re.S)
         if section == 'performance':
             html = re.sub(r'<dialog .*?</dialog>', '', html, flags=re.S)
