@@ -59,7 +59,7 @@ def diagram_comparison(lang):
         kind = case['kind'] if engine == 'Mermaid' else re.sub(r'^\d+(?:\.\d+)*\s+', '',case['heading'])
         rows += '<tr><th scope="row">'+case['id']+'</th><td>'+escape(engine+' / '+kind)+'</td>'+''.join('<td>'+labels[DIAGRAMS['applications'][name]['results'][case['id']]['status']]+'</td>' for name in names)+'</tr>'
     summary_rows = ''.join('<tr><th scope="row">'+escape(display_name(name))+'<small>'+escape(DIAGRAMS['applications'][name]['version'])+'</small></th>'+''.join('<td>'+str(DIAGRAMS['applications'][name]['summary'].get(key,0))+'</td>' for key in ['rendered','error','source'])+'</tr>' for name in names)
-    summary = '<h2>'+t('Diagram formats','Форматы диаграмм')+'</h2><p class="comparison-note">'+t('The same 73 examples in cold and warm passes. Built-in renderers, no extra plugins. A diagram is counted only when drawn; source and errors are separate. This is a catalogue of MDVu-supported inputs, not every feature unique to other apps.', 'Одни и те же 73 примера в холодном и тёплом проходах. Встроенные движки, без дополнительных плагинов. Засчитывается нарисованная диаграмма; код и ошибки — отдельно. Каталог содержит поддерживаемые MDVu входные форматы, а не все уникальные возможности других приложений.')+'</p><div class="table-scroll" tabindex="0"><table class="performance-summary"><thead><tr><th>'+t('Application','Приложение')+'</th><th>'+t('Rendered','Отрисовано')+'</th><th>'+t('Error','Ошибка')+'</th><th>'+t('Source','Код')+'</th></tr></thead><tbody>'+summary_rows+'</tbody></table></div>'
+    summary = '<h2>'+t('Historical diagram comparison · October 2026','Историческое сравнение диаграмм · октябрь 2026')+'</h2><p class="comparison-note">'+t('The same 73 examples in cold and warm passes. Built-in renderers, no extra plugins. A diagram is counted only when drawn; source and errors are separate. This is a catalogue of MDVu-supported inputs, not every feature unique to other apps.', 'Одни и те же 73 примера в холодном и тёплом проходах. Встроенные движки, без дополнительных плагинов. Засчитывается нарисованная диаграмма; код и ошибки — отдельно. Каталог содержит поддерживаемые MDVu входные форматы, а не все уникальные возможности других приложений.')+'</p><div class="table-scroll" tabindex="0"><table class="performance-summary"><thead><tr><th>'+t('Application','Приложение')+'</th><th>'+t('Rendered','Отрисовано')+'</th><th>'+t('Error','Ошибка')+'</th><th>'+t('Source','Код')+'</th></tr></thead><tbody>'+summary_rows+'</tbody></table></div>'
     return summary+'<details><summary>'+t('All 73 diagram examples','Все 73 примера диаграмм')+'</summary><p class="comparison-note">'+t('Same valid sources, built-in engines. Errors and source code do not count as diagrams. This catalogue covers MDVu-supported inputs, not every feature unique to other apps.','Одинаковые валидные исходники, встроенные движки. Ошибки и исходный код не считаются диаграммами. Каталог охватывает входные форматы MDVu, а не все уникальные возможности других приложений.')+'</p><div class="table-scroll" tabindex="0"><table><thead><tr><th>ID</th><th>'+t('Format','Формат')+'</th>'+''.join('<th>'+escape(display_name(n))+'</th>' for n in names)+'</tr></thead><tbody>'+rows+'</tbody></table></div></details><div class="sources"><a href="/mdvu/data/test-diagrams.md">test-diagrams.md ↓</a><a href="/mdvu/data/diagram-compatibility.json">'+t('Results (JSON)','Результаты (JSON)')+' ↓</a></div>'
 
 def landing_comparison(lang):
@@ -69,6 +69,8 @@ def landing_comparison(lang):
     records = {(r['app'], r['fixture']): r for r in data['measurements']
                if r.get('selectedForComparison', data.get('complete', False)) and r['cacheState'] == 'warm'}
     home = '/mdvu/' + ('ru/' if lang == 'ru' else '')
+    count = CURRENT['catalogue']['count']
+    comparison_count = len(DIAGRAMS['cases'])
     headings = [t('Application', 'Приложение'), '<span title="'+t('Installed Universal app; excludes system browser runtime and user profiles', 'Установленное Universal-приложение; без системного браузерного движка и профилей')+'">'+t('Size · MiB', 'Размер · MiB')+'</span>', '<span title="'+t('Application memory in MiB; recorded sources in comparison data', 'Память приложения в MiB; источники сохранены в данных сравнения')+'">RAM · MiB</span>',
                 '<span title="'+t('Warm process start to the first visible two-node Mermaid diagram; cached SVG allowed', 'Тёплый запуск до первой видимой Mermaid из двух узлов; допускается SVG из кеша')+'">'+t('Render · Page', 'Рендер · Страница')+'</span>', '<a href="'+home+'diagrams/">'+t('Formats', 'Форматы')+' ↗</a>']
     rows = []
@@ -88,15 +90,17 @@ def landing_comparison(lang):
             measurements = CURRENT['macOS']['measurements']
             values = [f"{CURRENT['macOS']['installedBytes']/1048576:.2f}",
                       f"{measurements['light']['warm']['ramAt8sMiB']:.0f}",
-                      f"{measurements['diagram']['warm']['firstVisibleMs']/1000:.2f} "+t('s', 'с'),
-                      f'{rendered}/{len(DIAGRAMS["cases"])}']
+                      f"{CURRENT['macOS']['mermaidTiming']['warm']['medianMs']/1000:.2f} "+t('s', 'с'),
+                      f'{count}/{count}']
             label += '<small>'+escape(CURRENT['version'])+' '+t('preview', 'предварительная сборка')+'</small>'
+        else:
+            label += '<small>'+t('19 Oct 2026', '19 окт. 2026')+'</small>'
         rows.append('<tr><th scope="row">'+label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
     return ('<section class="landing-comparison" id="comparison" aria-labelledby="comparison-title">'
             '<h2 id="comparison-title">'+t('Comparison', 'Сравнение')+'</h2>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="'+t('Application comparison', 'Сравнение приложений')+'">'
             '<table class="landing-table"><thead><tr>'+''.join('<th scope="col"><strong>'+h+'</strong></th>' for h in headings)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
-            '<p class="comparison-note">'+t('MDVu measurements are from the December preview. The format column uses the original 73-example cross-app comparison.', 'Измерения MDVu сделаны на декабрьской предварительной сборке. В столбце форматов использовано исходное сравнение на 73 примерах.')+'</p>'
+            '<p class="comparison-note">'+t(f'The MDVu preview was checked on 5 December with {count} examples. The other apps were checked on 19 October against the original {comparison_count} examples.', f'Предварительная сборка MDVu проверена 5 декабря на {count} примерах. Другие приложения проверены 19 октября на исходных {comparison_count} примерах.')+'</p>'
             '</section>')
 
 
@@ -113,13 +117,24 @@ def current_observations(lang):
         for phase in ('cold','warm'):
             row = metrics[key][phase]
             phase_label = t('cold','холодный') if phase=='cold' else t('warm','тёплый')
-            timing = f"{row['firstVisibleMs']/1000:.3f}" if 'firstVisibleMs' in row else '—'
+            if key == 'diagram':
+                timings = data['mermaidTiming'][phase]
+                timing = f"{timings['medianMs']/1000:.2f} ({timings['minMs']/1000:.2f}–{timings['maxMs']/1000:.2f})"
+            elif 'firstVisibleMs' in row:
+                timing = f"{row['previousFrameMs']/1000:.2f}–{row['firstVisibleMs']/1000:.2f}"
+            else:
+                timing = '—'
             values = [timing, f"{row['ramAt8sMiB']:.1f}", f"{row['ramAfterEofMiB']:.1f}", f"{row['peakMiB']:.1f}"]
             rows.append('<tr><th scope="row">'+name+' · '+phase_label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
     html += '<div class="table-scroll" tabindex="0"><table class="performance-summary"><thead><tr>'+''.join('<th>'+v+'</th>' for v in labels)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
     html += '<p class="comparison-note">'+t('Matching document hashes. Fresh processes, empty SVG cache for cold starts, populated cache for warm starts. RAM includes macOS-attributed WebKit and helper processes. After EOF is the median 5–10 seconds after reaching the final document marker. This series scrolls in the reader with overlapping viewports. Historical peaks used a native scroll helper on a different macOS version.', 'Контрольные суммы документов совпадают. Для холодного запуска — новый процесс и пустой кеш SVG, для тёплого — заполненный кеш. RAM включает процессы WebKit и службы, отнесённые macOS к приложению. После конца файла указана медиана за 5–10 секунд после достижения конечного маркера. В этой серии просмотр прокручивался участками с перекрытием. Исторический замер пика использовал нативную прокрутку на другой версии macOS.')+'</p>'
+    html += '<p class="comparison-note">'+t('Mermaid timing shows the median and range of three fresh process starts per cache state. Light timing shows the compositor frame interval. Other RAM figures come from one observed pass per document and cache state.', 'Для времени Mermaid приведены медиана и диапазон трёх новых запусков в каждом состоянии кеша. Для Light показан интервал между кадрами. Остальные цифры RAM получены в одном проходе на документ и состояние кеша.')+'</p>'
+    empty = data['noDocument']
+    html += '<p class="comparison-note">'+t(f"System Open dialog: {empty['ramMiB']:.1f} MiB median at 30–40 seconds.", f"Системный диалог открытия: медиана {empty['ramMiB']:.1f} МиБ на 30–40-й секунде.")+'</p>'
+    archives = data['ciPackages']
+    html += '<p class="comparison-note">'+t(f"macOS preview packages from CI: {archives['dmgBytes']/1048576:.2f} MiB DMG, {archives['universalZipBytes']/1048576:.2f} MiB Universal ZIP.", f"Пакеты macOS для предварительной сборки из CI: DMG {archives['dmgBytes']/1048576:.2f} МиБ, Universal ZIP {archives['universalZipBytes']/1048576:.2f} МиБ.")+'</p>'
     windows = CURRENT['windows']
-    html += '<p class="comparison-note">'+t(f"Windows x64: {windows['zipBytes']/1048576:.2f} MiB portable ZIP, {windows['msiBytes']/1048576:.2f} MiB MSI. Verified via RDP with native WebView2.", f"Windows x64: ZIP {windows['zipBytes']/1048576:.2f} МиБ, MSI {windows['msiBytes']/1048576:.2f} МиБ. Проверено через RDP в нативном WebView2.")+'</p>'
+    html += '<p class="comparison-note">'+t(f"Windows x64: {windows['zipBytes']/1048576:.2f} MiB portable ZIP, {windows['msiBytes']/1048576:.2f} MiB MSI. Verified via RDP with native WebView2 on {windows['fixtureCount']} documents and {windows['catalogueCount']} examples.", f"Windows x64: ZIP {windows['zipBytes']/1048576:.2f} МиБ, MSI {windows['msiBytes']/1048576:.2f} МиБ. Проверено через RDP в WebView2 на {windows['fixtureCount']} документах и {windows['catalogueCount']} примерах.")+'</p>'
     return html+'<div class="sources"><a href="/mdvu/data/verification-2026-12-05.json">'+t('Preview results (JSON)', 'Результаты предварительной сборки (JSON)')+' ↓</a></div>'
 
 
@@ -296,7 +311,7 @@ def page(lang, section=None):
     if section:
         title = t('Markdown Viewer Performance Comparison', 'Быстродействие просмотрщиков Markdown') if section == 'performance' else t('Markdown Diagrams: Mermaid, PlantUML, C4 & More', 'Диаграммы Markdown: Mermaid, PlantUML, C4 и другие')
         title += ' — MDVu'
-        description = (t('Compare Markdown viewers on the same files: application size, memory, cold and warm opening times, plus 73 diagram examples. Recorded methods and results.', 'Сравнение просмотрщиков Markdown на одинаковых файлах: размер, память, холодный и тёплый запуск, 73 примера диаграмм. Методика и результаты.') if section == 'performance' else t('73 Markdown diagram examples with source and rendered SVG: Mermaid, PlantUML, ZenUML, Graphviz DOT, C4 and ArchiMate. Browse the MDVu diagram gallery.', '73 примера диаграмм Markdown: исходный код и SVG для Mermaid, PlantUML, ZenUML, Graphviz DOT, C4 и ArchiMate. Галерея поддерживаемых форматов MDVu.'))
+        description = (t('Compare Markdown viewers on the same files: application size, memory, cold and warm opening times, with current MDVu measurements and the historical comparison.', 'Сравнение просмотрщиков Markdown на одинаковых файлах: размер, память, холодный и тёплый запуск, текущие замеры MDVu и историческое сравнение.') if section == 'performance' else t(f'{len(GALLERY["cases"])} Markdown diagram examples with source and rendered SVG from Mermaid, PlantUML, ZenUML, Graphviz DOT, C4 and ArchiMate. Browse the MDVu gallery.', f'{len(GALLERY["cases"])} примеров диаграмм Markdown с исходным кодом и SVG. Галерея охватывает Mermaid, PlantUML, ZenUML, Graphviz DOT, C4 и ArchiMate.'))
     def download_buttons():
         windows_download = ' download' if WINDOWS else ''
         windows_arrow = '↓' if WINDOWS else '↗'

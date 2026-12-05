@@ -43,6 +43,7 @@ print(f'PASS Google tag: exactly once immediately after <head> on all {len(publi
 
 gallery = json.loads((ROOT/'mdvu/data/diagram-gallery.json').read_text())['cases']
 gallery_ids = {case['id'] for case in gallery}
+current = json.loads((ROOT/'mdvu/data/verification-2026-12-05.json').read_text())
 assert len(gallery_ids) == len(gallery)
 for case in gallery:
     assert hashlib.sha256((ROOT/case['svg'].lstrip('/')).read_bytes()).hexdigest() == case['svgSha256']
@@ -160,6 +161,12 @@ for lang in ('en','ru'):
             for package in ['macos.dmg', 'windows-x86_64.msi']:
                 assert source.count('href="'+release['packages'][package]['url']+'" download') == 2
         assert 'id="comparison"' in source and 'class="landing-table"' in source
+        latest_row = source.split('class="landing-table"', 1)[1].split('<tbody>', 1)[1].split('</tr>', 1)[0]
+        mac = current['macOS']
+        values = [f"{mac['installedBytes']/1048576:.2f}", f"{mac['measurements']['light']['warm']['ramAt8sMiB']:.0f}",
+                  f"{mac['mermaidTiming']['warm']['medianMs']/1000:.2f} "+('s' if lang=='en' else 'с'),
+                  f"{len(gallery)}/{len(gallery)}"]
+        assert re.findall(r'<td>([^<]*)</td>', latest_row) == values
         assert source.split('class="landing-table"', 1)[1].split('</thead>', 1)[0].count('<strong>') == 5
         assert source.index('id="comparison"') < source.index('id="why"')
         assert all(p.get('displayName', p['name']) in source for p in comparison['products'])
@@ -175,6 +182,7 @@ for lang in ('en','ru'):
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
         assert {a["id"] for a in cards}==gallery_ids
+        assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
         assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
@@ -319,10 +327,14 @@ for app in matrix['applications'].values():
     assert len(app['results'])==73 and sum(app['summary'].values())==73
     assert all(set(c['evidence'])=={'cold','warm'} for c in app['results'].values())
 assert {c['id'] for c in matrix['cases']} <= gallery_ids
-current = json.loads((ROOT/'mdvu/data/verification-2026-12-05.json').read_text())
 assert current['stage'] == 'preview'
 assert current['catalogue']['count'] == len(gallery)
 assert current['catalogue']['macOSVisible'] and current['windows']['catalogueCount'] == len(gallery)
+for result in current['macOS']['mermaidTiming'].values():
+    observed = sorted(sample['firstVisibleMs'] for sample in result['samples'])
+    assert len(observed) == 3
+    assert (result['minMs'], result['medianMs'], result['maxMs']) == tuple(observed)
+    assert all(0 <= sample['previousFrameMs'] <= sample['firstVisibleMs'] for sample in result['samples'])
 for phases in current['macOS']['measurements'].values():
     for row in phases.values():
         assert row['verifiedEof'] and 0 < row['ramAt8sMiB'] <= row['peakMiB']

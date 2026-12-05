@@ -201,6 +201,66 @@
           "peakMiB": 937.149
         }
       }
+    },
+    "mermaidTiming": {
+      "cold": {
+        "medianMs": 1610.5,
+        "minMs": 1252.0,
+        "maxMs": 1649.7,
+        "samples": [
+          {
+            "firstVisibleMs": 1610.5,
+            "previousFrameMs": 1310.4,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 1252.0,
+            "previousFrameMs": 1218.7,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 1649.7,
+            "previousFrameMs": 1616.4,
+            "window": "{{392, 86}, {1095, 912}}"
+          }
+        ]
+      },
+      "warm": {
+        "medianMs": 1220.3,
+        "minMs": 1146.7,
+        "maxMs": 1548.3,
+        "samples": [
+          {
+            "firstVisibleMs": 1548.3,
+            "previousFrameMs": 1498.3,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 1146.7,
+            "previousFrameMs": 1096.7,
+            "window": "{{392, 86}, {1095, 912}}"
+          },
+          {
+            "firstVisibleMs": 1220.3,
+            "previousFrameMs": 1170.3,
+            "window": "{{392, 86}, {1095, 912}}"
+          }
+        ]
+      }
+    },
+    "noDocument": {
+      "ramMiB": 95.708,
+      "peakMiB": 99.458,
+      "windowSeconds": [
+        30,
+        40
+      ]
+    },
+    "ciPackages": {
+      "dmgBytes": 5123257,
+      "universalZipBytes": 4664568,
+      "arm64ZipBytes": 3704415,
+      "intelZipBytes": 3799362
     }
   },
   "windows": {
@@ -225,5 +285,6 @@
     "zipBytes": 4290673,
     "msiBytes": 4771840
   },
-  "method": "Fresh process per trial and empty SVG cache when cold. Retain the operating system file cache. Use screen compositor presentation timestamps for first document/graph visibility on macOS, with preceding frame bounds. Start overlapping scroll steps after the initial eight seconds. Sum physical footprints attributed to the app by macOS every 200 ms. Report 5–10 seconds after the verified end of each document. Windows RDP measurements are correctness and package size only."
+  "method": "Fresh process per trial and empty SVG cache when cold. Retain the operating system file cache. Use screen compositor presentation timestamps for first document/graph visibility on macOS, with preceding frame bounds. Start overlapping scroll steps after the initial eight seconds. Sum physical footprints attributed to the app by macOS every 200 ms. Report 5–10 seconds after the verified end of each document. Windows RDP measurements are correctness and package size only. The Mermaid first-visible comparison uses three observations per cache state at matching window geometry, with sample-level frame bounds. RAM values are from a single pass per cache state. The file-open dialog reports the median from 30 to 40 seconds.",
+  "ci": "https://github.com/stpork/mdvu/actions/runs/47520640332"
 }
