@@ -93,7 +93,6 @@ def landing_comparison(lang):
                       f"{measurements['light']['warm']['ramAt8sMiB']:.0f}",
                       f"{fastest_ms/1000:.1f} "+t('s', 'с'),
                       f'{count}/{count}']
-            label += ' <small>'+escape(CURRENT['version'])+'</small>'
         rows.append('<tr><th scope="row">'+label+'</th>'+''.join('<td>'+v+'</td>' for v in values)+'</tr>')
     return ('<section class="landing-comparison" id="comparison" aria-labelledby="comparison-title">'
             '<h2 id="comparison-title">'+t('Comparison', 'Сравнение')+'</h2>'
