@@ -37,6 +37,7 @@
 
 /* Landing-page comparison follows the product screenshot. */
 .comparison-section{padding-block:12px 24px}.landing-comparison{min-width:0;scroll-margin-top:100px}.landing-comparison h2,html[lang=ru] .landing-comparison h2{font-size:30px;letter-spacing:-.7px;margin-bottom:22px}
+.landing-comparison .comparison-note{max-width:none}
 .landing-table{min-width:475px;font-size:13px}.landing-table :is(th,td){padding:13px 20px;white-space:nowrap}.landing-table thead th{height:50px;font-size:12px}.landing-table thead strong{font-weight:700}.landing-table tbody th{min-width:115px;font-size:13px}.landing-table :is(th,td):nth-child(2){background:transparent;color:inherit;font-weight:inherit}.landing-table tbody tr:first-child>*{background:var(--tint);color:var(--tint-text);font-weight:700}.landing-table thead a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.landing-table :is(th,td){padding:12px 10px}.landing-comparison .table-scroll{margin-right:0;border-radius:8px}}
 
