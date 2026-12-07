@@ -98,7 +98,7 @@ def landing_comparison(lang):
             '<h2 id="comparison-title">'+t('Comparison', 'Сравнение')+'</h2>'
             '<div class="table-scroll" tabindex="0" role="region" aria-label="'+t('Application comparison', 'Сравнение приложений')+'">'
             '<table class="landing-table"><thead><tr>'+''.join('<th scope="col"><strong>'+h+'</strong></th>' for h in headings)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
-            '<p class="comparison-note">'+t(f'MDVu was checked on 6 December with {count} examples. Its render time is the fastest of three warm starts. The other apps were checked on 19 October against the original {comparison_count} examples.', f'MDVu проверен 6 декабря на {count} примерах. В таблице указано лучшее время рендера MDVu из трёх тёплых запусков. Другие приложения проверены 19 октября на исходных {comparison_count} примерах.')+'</p>'
+            '<p class="comparison-note">'+t(f'MDVu was tested on 6 December 2026 ({count} examples, best of three warm starts). Other apps were tested on 19 October 2026 ({comparison_count} examples).', f'MDVu проверен 6 декабря 2026 года ({count} примеров, лучшее время из трёх тёплых запусков). Другие приложения проверены 19 октября 2026 года ({comparison_count} примера).')+'</p>'
             '</section>')
 
 
