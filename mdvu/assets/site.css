@@ -26,38 +26,41 @@
 
 /* Standalone performance and SVG catalogue. No diagram runtime is loaded. */
 .page-title{font-size:clamp(34px,4vw,56px);letter-spacing:-1.8px;margin-bottom:24px}
-.gallery-page{width:min(calc(100% - 64px),1280px);margin:auto}
-.page-heading{max-width:760px;margin-bottom:26px}
+.gallery-page{width:min(calc(100% - 48px),1480px);margin:auto;padding-block:28px 40px}
+.page-heading{max-width:760px;margin-bottom:16px}
+.gallery-page .page-title{margin-bottom:10px}
+.page-heading p{margin-block:5px}
 .page-heading p{color:var(--muted)}
-.diagram-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.diagram-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .diagram-index a{padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .diagram-index a:hover{color:var(--blue);border-color:var(--blue)}
-.diagram-section + .diagram-section{margin-top:48px}
-.diagram-section>h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px;scroll-margin-top:96px}
-.diagram-gallery,.diagram-row{display:grid;gap:16px;align-items:start}
-.diagram-card{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
-.diagram-card header{padding:14px 18px;border-bottom:1px solid var(--line)}
-.diagram-card header span{font:11px var(--mono);color:var(--muted)}
-.diagram-card h3,html[lang=ru] .diagram-card h3{margin:4px 0 0;font-size:19px;letter-spacing:-.3px;line-height:1.35}
+.diagram-section + .diagram-section{margin-top:30px}
+.diagram-section>h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px;scroll-margin-top:96px}
+.diagram-gallery,.diagram-row{display:grid;gap:12px;align-items:start}
+.diagram-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.diagram-card header{padding:10px 54px 10px 14px;border-bottom:1px solid var(--line)}
+.diagram-card header span{display:block;font:11px/1.3 var(--mono);color:var(--muted)}
+.diagram-card h3,html[lang=ru] .diagram-card h3{margin:3px 0 0;font-size:18px;letter-spacing:-.3px;line-height:1.35}
 .diagram-example{display:grid;min-width:0}
-.diagram-example figure{display:grid;align-items:center;margin:0;padding:16px;min-width:0;min-height:120px;background:#fff}
+.diagram-card .diagram-example figure{position:static;display:grid;align-items:center;margin:0;padding:10px 12px;min-width:0;min-height:108px;background:#fff}
+.diagram-card .preview-zoom{top:12px;right:13px;width:32px;height:32px}
 .diagram-example img{width:auto;height:auto;max-width:100%;max-height:290px;object-fit:contain}
-.diagram-wide img{max-height:490px}
+.diagram-wide img{width:100%;max-height:430px}
 .diagram-source{margin:0;border-top:1px solid var(--line);min-width:0}
-.diagram-source summary{padding:10px 18px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
+.diagram-source summary{padding:8px 14px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
 .diagram-source summary:hover{color:var(--blue)}
 .diagram-source pre{margin:0;max-height:300px;overflow:auto;white-space:pre;background:#15243b;color:#c2d4ec;padding:14px 18px;font:11px/1.65 var(--mono);border-radius:0}
-@media(min-width:900px){
+@media(min-width:780px){
   .diagram-row:not(.diagram-row-wide){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .diagram-wide .diagram-example{grid-template-columns:minmax(0,1fr) minmax(260px,29%)}
-  .diagram-wide .diagram-source{border-top:0;border-left:1px solid var(--line);background:var(--surface-raised)}
-  .diagram-wide .diagram-source pre{max-height:440px}
+}
+@media(min-width:1440px){
+  .diagram-row.diagram-row-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .header{height:auto}.nav-wrap{flex-wrap:wrap;padding-block:12px;gap:10px}
   .nav-wrap nav{display:flex;order:3;width:100%;overflow:auto;gap:22px;font-size:12px;padding-top:4px}
-  .nav-actions{margin-left:auto}.gallery-page{width:calc(100% - 32px)}
-  .diagram-section>h2{scroll-margin-top:128px}.diagram-index{margin-bottom:28px}
+  .nav-actions{margin-left:auto}.gallery-page{width:calc(100% - 28px);padding-block:20px 30px}
+  .diagram-section>h2{scroll-margin-top:128px}.diagram-index{margin-bottom:20px}
 }
 
 .performance-phase{margin-top:40px;font-size:28px}#performance details td{white-space:nowrap}.performance-summary caption{font-size:12px}

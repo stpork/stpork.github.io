@@ -199,8 +199,10 @@ for lang in ('en','ru'):
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
         assert {a["id"] for a in cards} == gallery_ids
         assert {'#mermaid', '#plantuml', '#zenuml-graphviz'} <= set(page.links)
-        for row_type, row in re.findall(r'<div class="diagram-row( diagram-row-wide)?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
-            assert row.count('<article ') == (1 if row_type else 2), f'{rel}: unbalanced diagram row'
+        assert re.findall(r'<details class="diagram-source"([^>]*)>', source) == [''] * len(gallery)
+        for row_type, row in re.findall(r'<div class="diagram-row(?: diagram-row-(wide|grid))?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
+            expected = {'wide': (1,), 'grid': (6,), '': (2, 4)}[row_type]
+            assert row.count('<article ') in expected, f'{rel}: unbalanced diagram row'
         assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
