@@ -59,12 +59,12 @@
       },
       "source": "quadrantChart\n    title Delivery choices: value versus operational cost\n    x-axis Lower user value --> Higher user value\n    y-axis Lower operating cost --> Higher operating cost\n    quadrant-1 Strategic capabilities\n    quadrant-2 Expensive specialists\n    quadrant-3 Defer or simplify\n    quadrant-4 Efficient foundations\n    Search indexing: [0.88, 0.55]\n    Offline cache: [0.72, 0.45]\n    Rich custom themes: [0.45, 0.60]\n    Content validation: [0.84, 0.30]",
       "language": "mermaid",
-      "width": 500.0,
-      "height": 500.0,
+      "width": 514,
+      "height": 500,
       "svg": "/mdvu/assets/diagrams/D004.svg",
       "sourceSha256": "d7921b1af942743132e97711e4074d85dcc2ed26d2a3507a94495d06b580a7a0",
       "nativeSvgSha256": "df7cbb2ca5a8ff65cbb1b522a532a4a41f7752462a9ee0f18d4f60aebbeec65c",
-      "svgSha256": "29bd23d070119c3734dfc19dbeef0419656119ad1d17c7e9862639560bd2e0e9"
+      "svgSha256": "488f719e7b5703d3b3e7bf075a45d3ba825e730ef03c83b243d0fd568507aa46"
     },
     {
       "id": "D005",
@@ -139,12 +139,12 @@
       },
       "source": "sankey\n    Source Markdown,Validation,100\n    Validation,Published Artifact,82\n    Validation,Rejected Change,18\n    Published Artifact,Search Index,45\n    Published Artifact,Client Cache,37\n    Search Index,Reader Discovery,45\n    Client Cache,Reader Open,37",
       "language": "mermaid",
-      "width": 600.0,
-      "height": 400.0,
+      "width": 620,
+      "height": 420,
       "svg": "/mdvu/assets/diagrams/D009.svg",
       "sourceSha256": "8dc5b1a5841d7aaba299107c9dad9b2dec67f293ce31b15df9384c43c2fab4f2",
       "nativeSvgSha256": "d46605d5a0f11f6c16cbb83d0fc4e2fd25f13fbbfa3c5c4a0a266e27d0a4867b",
-      "svgSha256": "97fcc30f2295fac4608587ea6191a85343b3dfb342b4306450f232a47a947016"
+      "svgSha256": "bb4671e4d8ab18b824a9b73ad9fe704115c50e7d3fce59b162cde2839ae9fcbe"
     },
     {
       "id": "D010",
@@ -219,12 +219,12 @@
       },
       "source": "zenuml\n    @Actor Reader\n    Reader->Viewer: open(document)\n    Viewer->Parser: parse(markdown)\n    if(hasDiagrams) {\n      Viewer->Mermaid: render(diagrams)\n      Mermaid->Viewer: svg\n    }\n    Viewer->Reader: display(document)",
       "language": "mermaid",
-      "width": 535.0,
-      "height": 404.0,
+      "width": 555,
+      "height": 424,
       "svg": "/mdvu/assets/diagrams/D014.svg",
       "sourceSha256": "8f2886d0539f062c5845b0c9772ed7550a106f5ef7431342a3ffcbf8d7e52811",
       "nativeSvgSha256": "a0e057a9e283a653017c9ded92cbf3f72f063e633b2700f9dac50a2101b5c51a",
-      "svgSha256": "2747db19367fc3b22ca80d0c42d4edda0cc300f711900626f312ce3721619ce6"
+      "svgSha256": "586b3ffca0496c6a2de0dbaeff4e35ae25498f4c4f2cb9c78f26c7677a2ad147"
     },
     {
       "id": "D015",
@@ -267,12 +267,12 @@
       },
       "source": "gantt\n    title Example release train\n    dateFormat YYYY-MM-DD\n    axisFormat %d %b\n    section Content\n    Draft documentation      :done, a1, 2026-09-01, 2d\n    Technical review         :done, after a1, 1d\n    Localization             :active, 2026-09-03, 2d\n    section Engineering\n    Renderer validation      :done, b1, 2026-09-02, 2d\n    Package release          :2026-09-04, 1d\n    section Release\n    Publish                  :milestone, 2026-09-05, 0d\n    Observe                  :2026-09-05, 2d",
       "language": "mermaid",
-      "width": 920.0,
-      "height": 268.0,
+      "width": 930,
+      "height": 268,
       "svg": "/mdvu/assets/diagrams/D017.svg",
       "sourceSha256": "ff8ff57deb00ddc759c9a849ea37c3f3d7965ee4923f0ea2c6e72943969f0994",
       "nativeSvgSha256": "1d85f1af591074976c946bedeab48ae150e48f39029953c5bd7a5a2b0b7a3c4e",
-      "svgSha256": "9970732036f5abc208667cd3368167ec9b1a406696bf0349b8cb210220c9b6ac"
+      "svgSha256": "8e53cd5422f91525c122a44a963c67a6be8e47c4d75ff530fdf8fa4e7761f1a4"
     },
     {
       "id": "D018",
@@ -299,12 +299,12 @@
       },
       "source": "xychart\n    title \"Typical document-open latency\"\n    x-axis [\"1k lines\", \"3k lines\", \"6k lines\", \"10k lines\", \"15k lines\"]\n    y-axis \"milliseconds\" 0 --> 800\n    bar \"cold\" [90, 170, 290, 460, 680]\n    line \"warm\" [55, 90, 145, 240, 360]",
       "language": "mermaid",
-      "width": 700.0,
-      "height": 500.0,
+      "width": 720,
+      "height": 520,
       "svg": "/mdvu/assets/diagrams/D020.svg",
       "sourceSha256": "6f35026584cc228a2b0b833bb1a9fa1907a966d9f227d8115855585244121a2e",
       "nativeSvgSha256": "b7ef26f2cbad45f20064454b13ec4c0a1b25ee15ba24d3f53dad4e2486473d73",
-      "svgSha256": "f08841c5ce379c8851133ba28e968495d1bab76d44daf46a55513a65f855fbe4"
+      "svgSha256": "1141048f98942a248101928c59f350b41e39e36f0407cb10cf8f313f203106d5"
     },
     {
       "id": "D021",
@@ -315,12 +315,12 @@
       },
       "source": "radar-beta\n    title Viewer validation coverage\n    axis md[\"Markdown\"], mm[\"Mermaid\"], uc[\"Unicode\"], nav[\"Navigation\"], code[\"Code\"], rtl[\"RTL\"]\n    curve light[\"Light fixture\"]{90, 90, 85, 90, 85, 80}\n    curve smoke[\"Tiny smoke test\"]{55, 35, 30, 50, 35, 15}\n    min 0\n    max 100\n    ticks 5",
       "language": "mermaid",
-      "width": 700.0,
-      "height": 700.0,
+      "width": 723,
+      "height": 713,
       "svg": "/mdvu/assets/diagrams/D021.svg",
       "sourceSha256": "70725c20c58854a46860509a02b11a825acf18955c77ddc5def695e3539ba546",
       "nativeSvgSha256": "ba65b6374bfec0f1201fde3e52efa16b2ad0a50e91af8530be3b43375c4a40b1",
-      "svgSha256": "c5a15460d3a6ccb240dec5186a6bc89aa08d6b0fb5f8a98a073dbb6f334d4ec4"
+      "svgSha256": "749e6e86bef9b8e59229f355ee7d729b3621b6de07497d475a2ccbb55c1d093c"
     },
     {
       "id": "D022",
@@ -428,11 +428,11 @@
       "source": "pie showData title Example document block mix\n    \"Prose\" : 55\n    \"Tables and lists\" : 15\n    \"Code\" : 12\n    \"Mermaid\" : 18",
       "language": "mermaid",
       "width": 665.19,
-      "height": 450.0,
+      "height": 458,
       "svg": "/mdvu/assets/diagrams/D029.svg",
       "sourceSha256": "ee11fa4d338a7c3712c53d2979343ec7773eab373b92f4abe53d1cae3cc93547",
       "nativeSvgSha256": "38a516553dc722a5cf712f94e8713c7dff603f695b354baf4b058127a481453e",
-      "svgSha256": "a91d32570e0e608834b096ad02267c5b641c54458799b21cb75a19448edfab0f"
+      "svgSha256": "9ac2ebf3cce2a89068ad054d571398ccb1fd33909ff12f2362878f84910e5bef"
     },
     {
       "id": "D030",
@@ -459,12 +459,12 @@
       },
       "source": "packet\n    title Simplified content envelope\n    0-7: \"Version\"\n    8-15: \"Flags\"\n    16-31: \"Header length\"\n    32-63: \"Document ID hash\"\n    64-95: \"Content length\"\n    96-127: \"Checksum\"",
       "language": "mermaid",
-      "width": 1026.0,
-      "height": 235.0,
+      "width": 1035,
+      "height": 241,
       "svg": "/mdvu/assets/diagrams/D031.svg",
       "sourceSha256": "b6e3b33cbeab5257a7b236590cf54da8118e6b46eb5f2a94527286d7ca3cef64",
       "nativeSvgSha256": "16ebf53dd15943243e626e0df5dd7158de01e976aa6761ae61c54b3916102d65",
-      "svgSha256": "aae9d54deb69fe251be12313b7e9f94f8ad0188015e687b5f7e8544b52811adb"
+      "svgSha256": "6d97653952e41069e723fabfbaefc9c9533813d7689314df919cae8af05b4d1c"
     },
     {
       "id": "D032",
@@ -491,12 +491,12 @@
       },
       "source": "treeView-beta\n    ├── docs/\n    │   ├── architecture.md\n    │   ├── security.md\n    │   └── operations.md\n    ├── diagrams/\n    │   └── platform.mmd\n    ├── assets/\n    │   └── logo.svg\n    └── README.md",
       "language": "mermaid",
-      "width": 156.95,
-      "height": 285.94,
+      "width": 176.45,
+      "height": 292.94,
       "svg": "/mdvu/assets/diagrams/D033.svg",
       "sourceSha256": "f5672f63db9ec1ab8016a721ea73adf95ffa72990eea4e45dc8b51eb789b2202",
       "nativeSvgSha256": "55f28a04cdbf46f495b73ea86d717bddf08b5723423f5a9cbe82e935b2e62e46",
-      "svgSha256": "6fdb5a0faf44f8f704e76d6537028e0d124af29465e8e8fe4b54a6843680d1d4"
+      "svgSha256": "4a538f3b711730a75b37d85b3382e3aa70c21bf12d671dac861ab840f01b8e9c"
     },
     {
       "id": "D034",
@@ -507,12 +507,12 @@
       },
       "source": "venn-beta\n    title \"Viewer compatibility\"\n    set Markdown[\"Markdown\"]:80\n    set Mermaid[\"Mermaid\"]:70\n    set Unicode[\"Unicode\"]:90\n    union Markdown,Mermaid[\"Fenced diagrams\"]:25\n    union Mermaid,Unicode[\"Unicode labels\"]:20\n    union Markdown,Unicode[\"Multilingual prose\"]:35\n    union Markdown,Mermaid,Unicode[\"Production document\"]:15",
       "language": "mermaid",
-      "width": 800.0,
-      "height": 450.0,
+      "width": 800,
+      "height": 466,
       "svg": "/mdvu/assets/diagrams/D034.svg",
       "sourceSha256": "aa13ecdaee533119ff94435b1aa9690b8ad580229db90d94627d92b942b613cc",
       "nativeSvgSha256": "50e112ca0dc002ce166857014fc7a330de200e26a49acbda6e72631cfee50e9e",
-      "svgSha256": "090d07eb8f0be44d53615e84ae3cc54dc226136aca1d1585f8a2d4767d2f0e84"
+      "svgSha256": "6574d2a2bd4f3a0adcb1680391925e3851204488ed124873281a1a784c85d697"
     },
     {
       "id": "D035",
@@ -523,12 +523,12 @@
       },
       "source": "wardley-beta\n    title Knowledge Delivery Stack\n    size [900, 520]\n    evolution Genesis@0.25 -> Custom@0.5 -> Product@0.75 -> Commodity@1.0\n    anchor Reader [0.95, 0.90]\n    component \"Viewer\" [0.80, 0.65] (build)\n    component \"Markdown parser\" [0.62, 0.85] (buy)\n    component \"Mermaid renderer\" [0.55, 0.76] (buy)\n    component \"Unicode fonts\" [0.35, 0.95] (market)\n    Reader -> \"Viewer\"\n    \"Viewer\" -> \"Markdown parser\"\n    \"Viewer\" -> \"Mermaid renderer\"\n    \"Mermaid renderer\" -> \"Unicode fonts\"",
       "language": "mermaid",
-      "width": 900.0,
-      "height": 520.0,
+      "width": 920,
+      "height": 540,
       "svg": "/mdvu/assets/diagrams/D035.svg",
       "sourceSha256": "629c801374371d4c0b01ad5df1bbec912b70ad5bf27ee38355ec93938efcbf09",
       "nativeSvgSha256": "75b68d3a073afeb2dca3f4849a227b81ac56f6a3bbe5c72448ee4e948a2b2750",
-      "svgSha256": "8120067435785825e9e1c2e4b2cbdbcc448f1f15a1d406ed0c3ed7a74919e805"
+      "svgSha256": "fd8738496e746eb6c986187d1f3347f744ae03639401ac380fee2ef9b300298e"
     },
     {
       "id": "D036",
@@ -715,12 +715,12 @@
       },
       "source": "@startjson\n{\n  \"document\": {\n    \"id\": \"unicode-demo\",\n    \"title\": \"Русский / 中文 / العربية 🚀\",\n    \"locales\": [\"en\", \"fi\", \"ru\", \"zh-CN\", \"ar\"],\n    \"valid\": true\n  }\n}\n@endjson",
       "language": "plantuml",
-      "width": 452.0,
-      "height": 102.0,
+      "width": 471,
+      "height": 121,
       "svg": "/mdvu/assets/diagrams/D048.svg",
       "sourceSha256": "3e67eb2d3d28445599157bb2c88dcf44816aa9d695afb0cdec8d5efc04e3c7a7",
       "nativeSvgSha256": "8c95ff3d7cb5af23a766dfc0ab03c4dcb4628c8f940108f486928a512898a39e",
-      "svgSha256": "70f237defc95296421293fc75114e090ad30317ba41b8986fc5420b5a259174a"
+      "svgSha256": "9fb085367020c9fd26f7c6c0dc94524b01270d52cafeb1651e07a0626d0ef8a3"
     },
     {
       "id": "D049",
@@ -731,12 +731,12 @@
       },
       "source": "@startyaml\ndocument:\n  id: unicode-demo\n  title: \"Åä Русский 中文 العربية 🚀\"\n  locales:\n    - en\n    - fi\n    - ru\n    - zh-CN\n    - ar\n  valid: true\n@endyaml",
       "language": "plantuml",
-      "width": 457.0,
-      "height": 102.0,
+      "width": 476,
+      "height": 121,
       "svg": "/mdvu/assets/diagrams/D049.svg",
       "sourceSha256": "ffa17698bcf11b5f823a018f5c313a63045e9c95e861e2d4139569a35c639d08",
       "nativeSvgSha256": "c8bdcb024fbf00326fc8b2d4d68be6223a419d177f325ba9acb6a5ae5716fe78",
-      "svgSha256": "e95695cfe1d702552856a4801c2a8acd91f8103d22000f737ea93b5ee326e3ca"
+      "svgSha256": "76a8d32300f2e41d995d29f7235d0398e51b7cb052ee86e7cf3b3a6cd187ff1c"
     },
     {
       "id": "D050",
@@ -747,12 +747,12 @@
       },
       "source": "@startebnf\ntitle Compact Markdown heading grammar\nheading = atx_heading | setext_heading;\natx_heading = \"#\", {\"#\"}, \" \", text;\nsetext_heading = text, (\"=\" | \"-\");\ntext = ? Unicode text ?;\n@endebnf",
       "language": "plantuml",
-      "width": 281.0,
-      "height": 413.0,
+      "width": 305,
+      "height": 413,
       "svg": "/mdvu/assets/diagrams/D050.svg",
       "sourceSha256": "2736a039c1a77710568f497bb82e4e75decad2df276029edc8032702724624c7",
       "nativeSvgSha256": "734c89c30dc09c933bb67b0f8c8a58fe5bd3b46e0bd6464bdd1cbb1b6c628c77",
-      "svgSha256": "5e3188433c198204d42fae17df11d02545240c0bee76a7ab0ed5a7640256da60"
+      "svgSha256": "952f2efbd7cff284d37a5356e52c1a69499159b1f75d2d18ea5d41e07660bdb9"
     },
     {
       "id": "D051",
@@ -763,12 +763,12 @@
       },
       "source": "@startregex\n!option language en\n!option useDescriptiveNames true\n^(?<scheme>https?)://(?<host>[\\w.-]+)(?<path>/[^\\s]*)?$\n@endregex",
       "language": "plantuml",
-      "width": 596.0,
-      "height": 138.0,
+      "width": 596,
+      "height": 160,
       "svg": "/mdvu/assets/diagrams/D051.svg",
       "sourceSha256": "72a33a46c9c09dbf053a9a813d6f8a2c2295c47da4112a6da1266d9802dd3e97",
       "nativeSvgSha256": "764113819e6ef0e39b1cb35a8e7c942eba9485e25b4914d78831df6b3b0d1366",
-      "svgSha256": "6905a432a02e4666f692c42a9dc4d77b910e10bea2db6dc5d2ace4a138cda804"
+      "svgSha256": "21b3b8400366a40b3bd229888107b21facddb8cec6dbebd7ee0f621e9525086c"
     },
     {
       "id": "D052",
@@ -795,12 +795,12 @@
       },
       "source": "@startsalt\n{\n  {+ mdvu Viewer\n    File | \"test-complete.md\"\n    Search | \"Unicode Mermaid PlantUML\"\n    [Open] | [Reload]\n    [X] Table of contents\n    [X] Diagram rendering\n    Locale | ^English^Русский^中文^العربية^\n  }\n}\n@endsalt",
       "language": "plantuml",
-      "width": 324.0,
-      "height": 169.0,
+      "width": 342,
+      "height": 190,
       "svg": "/mdvu/assets/diagrams/D053.svg",
       "sourceSha256": "d11efe98e64386a8f5e250ff76da33b006ce2ef30cc69203c4131ee18978536e",
       "nativeSvgSha256": "61eed6cb2213ad06dc289e6721b3341155fffc62adf11b676fbe6e8a4661952a",
-      "svgSha256": "96f03c051685690665381e83219b4749dc06e13f21065c3307ddeb68a62d60da"
+      "svgSha256": "f997db7a2331e71bb52e1bf963a9e3d3b10ae49ce883bf453d15f05f16483d14"
     },
     {
       "id": "D054",
@@ -843,12 +843,12 @@
       },
       "source": "@startgantt\nProject starts the 2026-09-01\n[Fixture draft] lasts 2 days\n[Review] starts at [Fixture draft]'s end and lasts 2 days\n[Renderer validation] starts at [Review]'s end and lasts 2 days\n[Release] happens at [Renderer validation]'s end\n@endgantt",
       "language": "plantuml",
-      "width": 334.0,
-      "height": 146.0,
+      "width": 344,
+      "height": 167,
       "svg": "/mdvu/assets/diagrams/D057.svg",
       "sourceSha256": "1a6cb093539de254f49c001f275fbc0b1389a425d9fd44aaafc07f070ef965cf",
       "nativeSvgSha256": "f9c27a374a204572d00b853a2329d2f3c7c599165d494fa47a1663f0bbe5efcb",
-      "svgSha256": "806c998c155da87daf53105ed2bcb56c091f4f2ac6d7077b40ec637cd9eb2ec6"
+      "svgSha256": "41322b8bc4eee5a668ab98dd37614abf60b222a80f91e7c4117dcee4e0319dd8"
     },
     {
       "id": "D059",
@@ -859,12 +859,12 @@
       },
       "source": "@startmindmap\n* mdvu\n** Markdown\n*** Navigation\n*** Tables\n*** Unicode\n** Mermaid\n*** 11.17.2\n** PlantUML\n*** 1.2026.7\n** Languages\n*** Русский\n*** 中文\n*** العربية\n@endmindmap",
       "language": "plantuml",
-      "width": 335.0,
-      "height": 449.0,
+      "width": 345,
+      "height": 449,
       "svg": "/mdvu/assets/diagrams/D059.svg",
       "sourceSha256": "a890a8260d6cd45f0b8868c8d03f7237bbcde10cf7f77a54581552b663b46eb1",
       "nativeSvgSha256": "a89db156fd492b9512bb90b71cf6923631e743c91fa8c9628cda5a47a0c6d140",
-      "svgSha256": "5025318aab2d2a0361a7b1c6c9150b799bcbad23f7fb8ea1731b44dde3791edf"
+      "svgSha256": "a8f9cdd534ce040939df87ee707e02d5a42073c970db6bc68999b39a92524262"
     },
     {
       "id": "D060",
@@ -955,12 +955,12 @@
       },
       "source": "railroad-beta\ntitle Expression Grammar\n\nexpression = sequence(\n    nonterminal(\"term\"),\n    zeroOrMore(sequence(\n        choice(terminal(\"+\"), terminal(\"-\")),\n        nonterminal(\"term\")\n    ))\n) ;\nterm = sequence(\n    nonterminal(\"factor\"),\n    zeroOrMore(sequence(\n        choice(terminal(\"*\"), terminal(\"/\")),\n        nonterminal(\"factor\")\n    ))\n) ;\nfactor = choice(\n    nonterminal(\"number\"),\n    sequence(terminal(\"(\"), nonterminal(\"expression\"), terminal(\")\"))\n) ;\nnumber = oneOrMore(nonterminal(\"digit\")) ;\ndigit = choice(terminal(\"0\"), terminal(\"1\"), terminal(\"2\"), terminal(\"3\"), terminal(\"4\"), terminal(\"5\"), terminal(\"6\"), terminal(\"7\"), terminal(\"8\"), terminal(\"9\")) ;",
       "language": "mermaid",
-      "width": 401.2,
+      "width": 411.2,
       "height": 1012.8,
       "svg": "/mdvu/assets/diagrams/D077.svg",
       "sourceSha256": "cd108d35607c500bb078d481ca0f3780bb59211e43a73176acac251cfe910f53",
       "nativeSvgSha256": "e0d455d607d931db21ad812e78b64b08014b7ec82ad4fa5f743ecccea1a1993a",
-      "svgSha256": "91d728940777b7f6fd9bb30e0de1d9e93f5cd9e9dbbe8fb4e525ae2955146e3e"
+      "svgSha256": "35eaa6278e8e83d4a85f68432446eb9c32e629dd1830e3dfb0fffda65335fa68"
     },
     {
       "id": "D078",
@@ -971,12 +971,12 @@
       },
       "source": "railroad-ebnf-beta\ntitle \"Digit Definition\"\n\ndigit = \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" ;",
       "language": "mermaid",
-      "width": 189.02,
+      "width": 199.02,
       "height": 505.94,
       "svg": "/mdvu/assets/diagrams/D078.svg",
       "sourceSha256": "bf14bad73c3ec79c534198d33cb905d8d3e7328f59e95e9d796d18fba6beb4d3",
       "nativeSvgSha256": "70969d3b3bd2d19b5e5f179e56204012346126f0a8942096d03b456bba8b967f",
-      "svgSha256": "e7543314240e3e60119b196164fae9c80ab610474dd6548805242d33a2ba6dde"
+      "svgSha256": "8f663e15134edc0925a9bbc7102535f95eb00d4dcd3c095ec279d1588ae040fc"
     },
     {
       "id": "D079",
@@ -987,12 +987,12 @@
       },
       "source": "railroad-abnf-beta\ntitle \"Email Address\"\n\naddress = local-part \"@\" domain ;\nlocal-part = 1*( ALPHA / DIGIT / \".\" / \"-\" ) ;\ndomain = label *( \".\" label ) ;\nlabel = 1*( ALPHA / DIGIT / \"-\" ) ;",
       "language": "mermaid",
-      "width": 357.28,
+      "width": 367.28,
       "height": 600.05,
       "svg": "/mdvu/assets/diagrams/D079.svg",
       "sourceSha256": "30cec629238eaec9958882a14620fbc99b05804a46bf832221b06cb8cfab2c40",
       "nativeSvgSha256": "8dda76217a38f570a8aebed07262253a5b3789b36a0a24d8245833a6834c2db6",
-      "svgSha256": "97b2aa87201f06acab4b81bae0ee13817dc75386fa2f6889fab8ef83e3fb499f"
+      "svgSha256": "a29e838a519a8ca21914875481659d01d6657ced689c3d59a466ffef6ad2ff38"
     },
     {
       "id": "D080",
@@ -1003,12 +1003,12 @@
       },
       "source": "railroad-peg-beta\ntitle \"Calculator Grammar\"\n\nExpression <- Term ((\"+\" / \"-\") Term)* ;\nTerm <- Factor ((\"*\" / \"/\") Factor)* ;\nFactor <- Number / \"(\" Expression \")\" ;\nNumber <- Digit+ ;\nDigit <- \"0\" / \"1\" / \"2\" / \"3\" / \"4\" / \"5\" / \"6\" / \"7\" / \"8\" / \"9\" ;",
       "language": "mermaid",
-      "width": 406.92,
+      "width": 416.92,
       "height": 1012.8,
       "svg": "/mdvu/assets/diagrams/D080.svg",
       "sourceSha256": "b524c11622fc5fb6caeb32c15cf5aed9bc9482b53956a163dd1beea20d593aea",
       "nativeSvgSha256": "ec9020cee5375d0f1de787d3ab57d30cbd27b737af06eccf8f99d2dae850fca5",
-      "svgSha256": "9c263caa0750a44ea0b4e0e014595bd97afe4f21cc0e4526df2f01f368f6b90e"
+      "svgSha256": "d917cf7f7a2d2fdc9c8263b3b10ca1d18d7317ef827ef898c7967ad2ded8f1e1"
     },
     {
       "id": "D090",
@@ -1019,12 +1019,12 @@
       },
       "source": "@startdot\ndigraph G {\n Reader -> Parser -> Renderer;\n}\n@enddot",
       "language": "plantuml",
-      "width": 101.0,
-      "height": 188.0,
+      "width": 107,
+      "height": 200,
       "svg": "/mdvu/assets/diagrams/D090.svg",
       "sourceSha256": "5c53327753e5eb7b62f57048577bc37d7e300be27e501219aefe6503c827db54",
       "nativeSvgSha256": "af76145f76a32fa6df220c7766dccc3cc16df8800e463c7c9ba8185b5386ecc1",
-      "svgSha256": "20309727a00c5b807814f2547f75b080afdd9f748b968b0e5e64e9a47b5bbe0f"
+      "svgSha256": "6df0f96df5d959b8516e880aff7c1df66ccab17f26cb212cbc6e207de0dbab24"
     },
     {
       "id": "D091",
@@ -1035,12 +1035,12 @@
       },
       "source": "@startpacketdiag\npacketdiag {\n0-7: Source Port\n8-15: Destination Port\n16-31: Sequence Number\n}\n@endpacketdiag",
       "language": "plantuml",
-      "width": 714.0,
-      "height": 121.0,
+      "width": 728,
+      "height": 141,
       "svg": "/mdvu/assets/diagrams/D091.svg",
       "sourceSha256": "594043229e1a8e9d8174843b7ddf3bdec3cd20c1e2f900b1aac2e0a3370d754e",
       "nativeSvgSha256": "279b550b7e5f03476f7e89254beb26744accb26c5ccd4d583d4393da75237b78",
-      "svgSha256": "65350f24634289e8f4541d714017d9e0ffc107a92355d756932b5fc121555689"
+      "svgSha256": "46bbd631e7f2ce971b05b36d2a03f94b447f0b533b8a91e71cb33887b8e8fd23"
     },
     {
       "id": "D092",
@@ -1067,12 +1067,12 @@
       },
       "source": "@Actor User\nUser -> Viewer.open() {\n  Parser.parse()\n  if (hasDiagrams) {\n    loop (eachDiagram) {\n      Worker.render() {\n        Engine.layout()\n      }\n    }\n  }\n  return document\n}",
       "language": "zenuml",
-      "width": 562.0,
-      "height": 565.0,
+      "width": 582,
+      "height": 585,
       "svg": "/mdvu/assets/diagrams/D093.svg",
       "sourceSha256": "6558557bf19e4f897c88df3ead20cf408d76e4ee2a74f293a2717fcebdf3e3b9",
       "nativeSvgSha256": "d4ed42ee1afb92de864c9751c88f5400425ebd0820117bcb140075fe621b122c",
-      "svgSha256": "b0933b1855b40f1572839f94025474e7b8d7b2db71f9027e159ffe95b9fb0a35"
+      "svgSha256": "1fd37b38467fa8681e42f8c463a28f776db0da9d2cd5f021c2fd424a5ce80657"
     },
     {
       "id": "D100",
@@ -1227,12 +1227,12 @@
       },
       "source": "@startcreole\n**Release notes**\n* //Install// the viewer\n* Open a **Markdown** document\n@endcreole",
       "language": "plantuml",
-      "width": 182.0,
-      "height": 48.0,
+      "width": 202,
+      "height": 69,
       "svg": "/mdvu/assets/diagrams/D112.svg",
       "sourceSha256": "5e393ffc11cfefb580ef9bc99c5b01da8cd0ce1ee22e8928d4151125ae77c867",
       "nativeSvgSha256": "c749267834c6ae76da6593978d64b557fab5be5e0a2af750bb02f79bc128cd41",
-      "svgSha256": "594ad0a15b54c7d70eca30caba19553154efa3492500a99dc0c354ba75be4be6"
+      "svgSha256": "bed4de47ac8e115bd0b9e72aa5918ecaf16aea3a6365864fdb4d875829df9fa0"
     },
     {
       "id": "D113",
@@ -1259,12 +1259,12 @@
       },
       "source": "@startuml\n!theme blueprint\nparticipant Reader\nparticipant Viewer\nReader -> Viewer: Open document\nViewer --> Reader: Show preview\n@enduml",
       "language": "plantuml",
-      "width": 216.0,
-      "height": 164.0,
+      "width": 236,
+      "height": 184,
       "svg": "/mdvu/assets/diagrams/D114.svg",
       "sourceSha256": "cf72cafb6439301bdc1d1c3fbf8accdafe031ff95de900e4616c3832027f79d6",
       "nativeSvgSha256": "4e845923f092f83b09609ddeb04875ffcc06ae8667f3e3feba875ac16d71a309",
-      "svgSha256": "e863208495b4c3a3bfc7d78968d0632ddcb48878ae25d5163f4a2b32bfa62d1c"
+      "svgSha256": "d9b3a4f8ca918a03b620b268caf80a9ec456c61b425aad5974bae0cd3e050706"
     },
     {
       "id": "D115",
@@ -1275,12 +1275,12 @@
       },
       "source": "graph routes {\n  layout=neato\n  node [shape=ellipse]\n  Helsinki -- Turku\n  Helsinki -- Tampere\n  Turku -- Tampere\n}",
       "language": "dot",
-      "width": 159.0,
-      "height": 106.0,
+      "width": 165,
+      "height": 119,
       "svg": "/mdvu/assets/diagrams/D115.svg",
       "sourceSha256": "b73c0e3939fcf14c3b4574e047e3685f70a1529824af2634b8e0be2c68bfb9c8",
       "nativeSvgSha256": "a96ddb285cded3701def762d711cb591835d5234723a716fc0952303c834816f",
-      "svgSha256": "c728ff8a1bd556f4a36e4896b515131b40d0f2883dbfe30d30cb2bd2fb60c132"
+      "svgSha256": "b69482fe678a9d93a49255c0740ad5e4cca5c282b5a6bb368d061ce6df4a7a06"
     }
   ]
 }

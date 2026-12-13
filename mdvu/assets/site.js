@@ -46,18 +46,19 @@ function announce(message) {
   toast.classList.add('visible');
   toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
 }
-document.querySelectorAll('[data-copy]').forEach(button => {
+document.querySelectorAll('[data-copy], [data-copy-source]').forEach(button => {
   button.addEventListener('click', async () => {
+    const code = document.getElementById(button.dataset.copySource) || button.parentElement.querySelector('code');
     try {
-      await navigator.clipboard.writeText(button.dataset.copy);
-      announce(ru ? 'Команда скопирована' : 'Command copied');
+      await navigator.clipboard.writeText(button.dataset.copy ?? code.textContent);
+      announce(ru ? 'Скопировано' : 'Copied');
     } catch {
       const range = document.createRange();
-      range.selectNodeContents(button.parentElement.querySelector('code'));
+      range.selectNodeContents(code);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      announce(ru ? 'Команда выделена. Нажмите ⌘C / Ctrl+C.' : 'Command selected. Press ⌘C / Ctrl+C.');
+      announce(ru ? 'Текст выделен. Нажмите ⌘C / Ctrl+C.' : 'Text selected. Press ⌘C / Ctrl+C.');
     }
   });
 });

@@ -46,15 +46,18 @@
 .diagram-card .preview-zoom{top:12px;right:13px;width:32px;height:32px}
 .diagram-example img{width:auto;height:auto;max-width:100%;max-height:290px;object-fit:contain}
 .diagram-wide img{width:100%;max-height:430px}
-.diagram-source{margin:0;border-top:1px solid var(--line);min-width:0}
-.diagram-source summary{padding:8px 14px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer}
-.diagram-source summary:hover{color:var(--blue)}
-.diagram-source pre{margin:0;max-height:300px;overflow:auto;white-space:pre;background:#15243b;color:#c2d4ec;padding:14px 18px;font:11px/1.65 var(--mono);border-radius:0}
-@media(min-width:780px){
-  .diagram-row:not(.diagram-row-wide){grid-template-columns:repeat(2,minmax(0,1fr))}
+.diagram-source{min-width:0;background:#15243b;color:#c2d4ec}
+.diagram-source-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;border-bottom:1px solid #ffffff25;font-size:12px;font-weight:600}
+.diagram-copy{display:none;align-items:center;padding:3px 8px;border:1px solid #ffffff45;border-radius:5px;background:transparent;color:#e3efff;font-size:12px}
+.js .diagram-copy{display:inline-flex}
+.diagram-copy:hover{background:#ffffff20}
+.diagram-source pre{margin:0;max-height:300px;overflow:auto;white-space:pre;background:transparent;color:inherit;padding:10px 12px;font:11px/1.65 var(--mono);border-radius:0}
+@media(min-width:640px){
+  .diagram-example{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+  .diagram-wide .diagram-example{grid-template-columns:minmax(220px,.36fr) minmax(0,1fr)}
 }
-@media(min-width:1440px){
-  .diagram-row.diagram-row-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1060px){
+  .diagram-row:not(.diagram-row-wide){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .header{height:auto}.nav-wrap{flex-wrap:wrap;padding-block:12px;gap:10px}
@@ -90,3 +93,22 @@
 .platform-tabs button[aria-selected=true]{background:var(--button-bg);color:var(--button-text)}
 .hero-visual [hidden]{display:none!important}
 .hero-buttons [data-download-platform]{min-height:52px;font-size:14px}
+
+/* Fit both axes and keep the close control clear of the diagram. */
+.image-dialog[data-kind="image"]{
+  --preview-edge:clamp(10px,2.2vw,24px);
+  --preview-padding:clamp(9px,1.5vw,16px);
+  --preview-toolbar:42px;
+  --preview-width:calc(100vw - 2*var(--preview-edge) - 2*var(--preview-padding) - 2px);
+  --preview-height:calc(100dvh - 2*var(--preview-edge) - 2*var(--preview-padding) - var(--preview-toolbar) - 2px);
+  width:fit-content;
+  max-width:calc(100vw - 2*var(--preview-edge));
+  max-height:calc(100dvh - 2*var(--preview-edge));
+  padding:calc(var(--preview-padding) + var(--preview-toolbar)) var(--preview-padding) var(--preview-padding);
+}
+.image-dialog[data-kind="image"] img{
+  width:min(var(--preview-width),calc(var(--preview-height)*var(--preview-ratio,1)));
+  max-height:var(--preview-height);
+  height:auto;
+  object-fit:contain;
+}

@@ -48,7 +48,10 @@ current = json.loads((ROOT/'mdvu/data/verification-2026-12-06.json').read_text()
 verification_url = '/mdvu/data/verification-2026-12-06.json'
 assert len(gallery_ids) == len(gallery)
 for case in gallery:
-    assert hashlib.sha256((ROOT/case['svg'].lstrip('/')).read_bytes()).hexdigest() == case['svgSha256']
+    svg = (ROOT/case['svg'].lstrip('/')).read_bytes()
+    assert hashlib.sha256(svg).hexdigest() == case['svgSha256']
+    _, _, width, height = map(float, ET.fromstring(svg).attrib['viewBox'].split())
+    assert abs(width - case['width']) < .02 and abs(height - case['height']) < .02, case['id']
     assert hashlib.sha256(case['source'].encode()).hexdigest() == case['sourceSha256']
 
 seo_titles = set()
@@ -199,10 +202,10 @@ for lang in ('en','ru'):
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
         assert {a["id"] for a in cards} == gallery_ids
         assert {'#mermaid', '#plantuml', '#zenuml-graphviz'} <= set(page.links)
-        assert re.findall(r'<details class="diagram-source"([^>]*)>', source) == [''] * len(gallery)
-        for row_type, row in re.findall(r'<div class="diagram-row(?: diagram-row-(wide|grid))?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
-            expected = {'wide': (1,), 'grid': (6,), '': (2, 4)}[row_type]
-            assert row.count('<article ') in expected, f'{rel}: unbalanced diagram row'
+        copy_targets = {attrs['data-copy-source'] for tag, attrs in page.tags if tag == 'button' and 'data-copy-source' in attrs}
+        assert copy_targets == {case_id + '-source' for case_id in gallery_ids} <= page.ids
+        for row_type, row in re.findall(r'<div class="diagram-row( diagram-row-wide)?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
+            assert row.count('<article ') == (1 if row_type else 2), f'{rel}: unbalanced diagram row'
         assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source

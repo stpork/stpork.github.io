@@ -276,12 +276,13 @@ def gallery_rows(cases):
             compact.append((index, case))
     while compact:
         index, first = compact.pop(0)
-        # Six similar cards fill two rows of three or three rows of two.
-        height = preview_height(first)
-        nearby = range(min(11, len(compact)))
-        matches = sorted(nearby, key=lambda offset: abs(height - preview_height(compact[offset][1])))[:5]
-        group = [first, *(compact.pop(offset)[1] for offset in sorted(matches, reverse=True))]
-        rows.append((index, False, sorted(group, key=preview_height)))
+        pair = [first]
+        if compact:
+            # Search nearby cards so related examples stay near one another.
+            match = min(range(min(8, len(compact))),
+                        key=lambda candidate: abs(preview_height(first) - preview_height(compact[candidate][1])))
+            pair.append(compact.pop(match)[1])
+        rows.append((index, False, pair))
     return sorted(rows, key=lambda row: row[0])
 
 
@@ -293,13 +294,17 @@ def diagram_gallery(lang):
         classes = 'diagram-card diagram-wide' if wide else 'diagram-card'
         code = escape('```' + case['language'] + '\n' + case['source'] + '\n```')
         source_label = t('Markdown source', 'Исходник Markdown')
+        copy_label = t('Copy', 'Копировать')
+        source_id = case['id'] + '-source'
         return (
             f'<article class="{classes}" id="{case["id"]}">'
             f'<header><span>{escape(case["engine"])} · {case["id"]}</span><h3>{title}</h3></header>'
-            f'<div class="diagram-example"><figure>{diagram_preview(case, lang)}</figure>'
-            '<details class="diagram-source">'
-            f'<summary>{source_label}</summary><pre tabindex="0" aria-label="{source_label}"><code>{code}</code></pre>'
-            '</details></div></article>'
+            '<div class="diagram-example"><div class="diagram-source">'
+            f'<div class="diagram-source-tools"><span>{source_label}</span>'
+            f'<button type="button" class="diagram-copy" data-copy-source="{source_id}" aria-label="{copy_label} · {title}">'
+            f'{copy_label}</button></div>'
+            f'<pre tabindex="0" aria-label="{source_label}"><code id="{source_id}">{code}</code></pre>'
+            f'</div><figure>{diagram_preview(case, lang)}</figure></div></article>'
         )
 
     groups = (
@@ -314,11 +319,7 @@ def diagram_gallery(lang):
         cases = [case for case in GALLERY['cases'] if case['engine'] in engines]
         rows = []
         for _, wide, group in gallery_rows(cases):
-            classes = 'diagram-row'
-            if wide:
-                classes += ' diagram-row-wide'
-            elif len(group) == 6:
-                classes += ' diagram-row-grid'
+            classes = 'diagram-row diagram-row-wide' if wide else 'diagram-row'
             rows.append(f'<div class="{classes}">' + ''.join(card(case, wide) for case in group) + '</div>')
         sections.append(f'<section class="diagram-section" aria-labelledby="{anchor}">'
                         f'<h2 id="{anchor}">{label}</h2><div class="diagram-gallery">' + ''.join(rows) + '</div></section>')
