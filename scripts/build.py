@@ -265,7 +265,9 @@ def gallery_rows(cases):
     """Keep wide diagrams readable and group compact cards by preview height."""
     def preview_height(case):
         width, height = case['width'], case['height']
-        return max(120, min(290, height, 440 * height / width))
+        image_height = min(290, height, 340 * height / width)
+        source_height = 30 + min(300, (case['source'].count('\n') + 3) * 18)
+        return max(108, image_height, source_height)
 
     rows, compact = [], []
     for index, case in enumerate(cases):

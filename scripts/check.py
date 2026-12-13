@@ -221,7 +221,6 @@ for lang in ('en','ru'):
 ORIGIN = 'https://stpork.github.io'
 BASE = ORIGIN + '/mdvu'
 NS = {'sm':'http://www.sitemaps.org/schemas/sitemap/0.9', 'xhtml':'http://www.w3.org/1999/xhtml'}
-variants = {}
 expected_pages = {BASE+'/'+s:ROOT/('mdvu/'+s+'index.html') for s in ('','performance/','diagrams/','ru/','ru/performance/','ru/diagrams/')}
 robots = RobotFileParser()
 robots.parse((ROOT/'robots.txt').read_text().splitlines())
@@ -243,6 +242,8 @@ for entry in entries:
     assert parsed.scheme == 'https' and parsed.netloc == 'stpork.github.io'
     assert not parsed.query and not parsed.fragment
     date.fromisoformat(entry.findtext('sm:lastmod', namespaces=NS))
+    section = parsed.path.removeprefix('/mdvu/').removeprefix('ru/')
+    variants = {'en': f'{BASE}/{section}', 'ru': f'{BASE}/ru/{section}', 'x-default': f'{BASE}/{section}'}
     alternate_elements = entry.findall('xhtml:link', NS)
     assert len(alternate_elements) == len(variants)
     assert all(a.get('rel') == 'alternate' for a in alternate_elements)
@@ -252,11 +253,11 @@ for entry in entries:
     canonical = [a.get('href') for tag,a in page.tags if tag=='link' and a.get('rel')=='canonical']
     assert canonical == [loc], 'Sitemap URL must equal page canonical'
     html_alternates = {a.get('hreflang'):a.get('href') for tag,a in page.tags if tag=='link' and a.get('rel')=='alternate'}
-    assert html_alternates == alternates, 'HTML and sitemap hreflang must agree'
+    assert not html_alternates, 'Localized variants are declared once, in the sitemap'
     assert robots.can_fetch('Googlebot', loc)
     for directive in ('robots','googlebot'):
         assert 'noindex' not in page.meta.get(directive,'').lower()
-print('PASS sitemap: six indexable canonical pages; RU and Performance stay out of the main navigation')
+print('PASS sitemap: six indexable canonical pages with reciprocal English and Russian variants')
 # Old entry points must lead directly to the canonical route, without loops.
 for rel,target in [('index.html','/mdvu/'),('ru/index.html','/mdvu/ru/')]:
     source = (ROOT/rel).read_text()
