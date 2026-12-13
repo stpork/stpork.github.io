@@ -261,15 +261,66 @@ def diagram_preview(case, lang):
             f'<img src="{case["svg"]}" width="{round(case["width"])}" height="{round(case["height"])}" loading="lazy" alt="{title}">{preview_badge()}</a>')
 
 
+def gallery_rows(cases):
+    """Keep large diagrams readable and pair cards with similar preview heights."""
+    def preview_height(case):
+        width, height = case['width'], case['height']
+        return max(120, min(290, height, 440 * height / width))
+
+    rows, compact = [], []
+    for index, case in enumerate(cases):
+        width, height = case['width'], case['height']
+        if width >= 1300 or (width >= 590 and width / height >= 1.85):
+            rows.append((index, True, [case]))
+        else:
+            compact.append((index, case))
+    while compact:
+        index, first = compact.pop(0)
+        pair = [first]
+        if compact:
+            # Search nearby cards so related examples stay in the same part of the gallery.
+            match = min(range(min(8, len(compact))),
+                        key=lambda candidate: abs(preview_height(first) - preview_height(compact[candidate][1])))
+            pair.append(compact.pop(match)[1])
+        rows.append((index, False, pair))
+    return sorted(rows, key=lambda row: row[0])
+
+
 def diagram_gallery(lang):
     def t(en, ru): return ru if lang == 'ru' else en
-    cards = []
-    for case in GALLERY['cases']:
-        title = case['title'][lang]
-        wide = ' diagram-wide' if case['width'] / case['height'] > 3.2 else ''
-        code = '```' + case['language'] + '\n' + case['source'] + '\n```'
-        cards.append(f'<article class="diagram-card{wide}" id="{case["id"]}"><header><span>{escape(case["engine"])} · {case["id"]}</span><h2>{escape(title)}</h2></header><div class="diagram-example"><pre tabindex="0" aria-label="{t("Source code", "Исходный код")}"><code>{escape(code)}</code></pre><figure>{diagram_preview(case, lang)}</figure></div></article>')
-    return '<div class="diagram-gallery">' + ''.join(cards) + '</div>'
+
+    def card(case, wide):
+        title = escape(case['title'][lang])
+        classes = 'diagram-card diagram-wide' if wide else 'diagram-card'
+        code = escape('```' + case['language'] + '\n' + case['source'] + '\n```')
+        source_label = t('Markdown source', 'Исходник Markdown')
+        return (
+            f'<article class="{classes}" id="{case["id"]}">'
+            f'<header><span>{escape(case["engine"])} · {case["id"]}</span><h3>{title}</h3></header>'
+            f'<div class="diagram-example"><figure>{diagram_preview(case, lang)}</figure>'
+            f'<details class="diagram-source"{" open" if wide else ""}>'
+            f'<summary>{source_label}</summary><pre tabindex="0" aria-label="{source_label}"><code>{code}</code></pre>'
+            '</details></div></article>'
+        )
+
+    groups = (
+        ('mermaid', 'Mermaid', {'Mermaid', 'Mermaid / ELK'}),
+        ('plantuml', 'PlantUML', {'PlantUML'}),
+        ('zenuml-graphviz', 'ZenUML & Graphviz', {'ZenUML', 'Graphviz'}),
+    )
+    links, sections = [], []
+    for anchor, name, engines in groups:
+        label = escape(name)
+        links.append(f'<a href="#{anchor}">{label}</a>')
+        cases = [case for case in GALLERY['cases'] if case['engine'] in engines]
+        rows = []
+        for _, wide, group in gallery_rows(cases):
+            classes = 'diagram-row diagram-row-wide' if wide else 'diagram-row'
+            rows.append(f'<div class="{classes}">' + ''.join(card(case, wide) for case in group) + '</div>')
+        sections.append(f'<section class="diagram-section" aria-labelledby="{anchor}">'
+                        f'<h2 id="{anchor}">{label}</h2><div class="diagram-gallery">' + ''.join(rows) + '</div></section>')
+    nav_label = t('Diagram engines', 'Движки диаграмм')
+    return f'<nav class="diagram-index" aria-label="{nav_label}">' + ''.join(links) + '</nav>' + ''.join(sections)
 
 
 def diagram_demo(case_id, panel, lang):

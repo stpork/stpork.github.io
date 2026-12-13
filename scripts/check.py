@@ -197,7 +197,10 @@ for lang in ('en','ru'):
         assert current['releaseManifest'] in page.links and verification_url in page.links
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
-        assert {a["id"] for a in cards}==gallery_ids
+        assert {a["id"] for a in cards} == gallery_ids
+        assert {'#mermaid', '#plantuml', '#zenuml-graphviz'} <= set(page.links)
+        for row_type, row in re.findall(r'<div class="diagram-row( diagram-row-wide)?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
+            assert row.count('<article ') == (1 if row_type else 2), f'{rel}: unbalanced diagram row'
         assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
