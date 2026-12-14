@@ -1282,5 +1282,15 @@
       "nativeSvgSha256": "a96ddb285cded3701def762d711cb591835d5234723a716fc0952303c834816f",
       "svgSha256": "b69482fe678a9d93a49255c0740ad5e4cca5c282b5a6bb368d061ce6df4a7a06"
     }
-  ]
+  ],
+  "catalogueVerification": {
+    "version": "0.6.1",
+    "commit": "eb515e1a26dc114b080e71a3dda13c2d87e6efe4",
+    "workflow": "https://github.com/stpork/mdvu/actions/runs/49180345418",
+    "fixtureSha256": "3bb085fb30016160b1765be5555fabc49a446f944c94ac11106e0d161db678a3",
+    "rendered": {
+      "macOS": 80,
+      "Windows": 80
+    }
+  }
 }

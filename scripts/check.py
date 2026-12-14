@@ -47,6 +47,13 @@ gallery_ids = {case['id'] for case in gallery}
 current = json.loads((ROOT/'mdvu/data/verification-2026-12-06.json').read_text())
 verification_url = '/mdvu/data/verification-2026-12-06.json'
 assert len(gallery_ids) == len(gallery)
+gallery_proof = gallery_data.get('catalogueVerification')
+if gallery_proof:
+    assert re.fullmatch(r'\d+\.\d+\.\d+', gallery_proof['version'])
+    assert re.fullmatch(r'[0-9a-f]{40}', gallery_proof['commit'])
+    assert re.fullmatch(r'https://github\.com/stpork/mdvu/actions/runs/\d+', gallery_proof['workflow'])
+    assert gallery_proof['rendered'] == {'macOS': len(gallery), 'Windows': len(gallery)}
+    assert gallery_proof['fixtureSha256'] == hashlib.sha256((ROOT/'mdvu/data/test-diagrams-current.md').read_bytes()).hexdigest()
 for case in gallery:
     svg = (ROOT/case['svg'].lstrip('/')).read_bytes()
     assert hashlib.sha256(svg).hexdigest() == case['svgSha256']
@@ -211,7 +218,8 @@ for lang in ('en','ru'):
         assert 'Source on GitHub' not in source
         assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
         assert 'class="image-dialog"' in source
-        assert verification_url in page.links
+        assert (gallery_proof['workflow'] if gallery_proof else verification_url) in page.links
+        assert f"MDVu {gallery_proof['version'] if gallery_proof else current['version']}" in source
     assert not re.search(r'MDVu[^<\n]{0,20}\bpreview\b|\bpreview (?:verification|packages|results)\b|предварительн\w* сборк', source, re.I)
     assert '/mdvu/data/measurements.json' not in page.links
     assert all(removed not in source for removed in ['class="release"', 'class="enlarge"', 'proof-strip', 'size-section', 'measurement-cards', '37 × 2', 'warm scroll', 'тёплый скролл', 'Замеры', 'Less app.', 'Меньше лишнего.'])
