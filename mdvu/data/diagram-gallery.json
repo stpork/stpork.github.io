@@ -80,7 +80,7 @@
       "svg": "/mdvu/assets/diagrams/D005.svg",
       "sourceSha256": "c454c796720c81080004b878bc05452038faa50f35ef0d8040d39867796baabd",
       "nativeSvgSha256": "31d38c1ddf5e43bfea40fac1f0f796b9383b8e8ad6c249575020023f27d58a39",
-      "svgSha256": "fb0bed7d2f5e18ea8e9d575185355de68e4833becb0e2492ed63a011c0c8cb37"
+      "svgSha256": "8ddc057c552faebdc1ee50d402848a98dccfe021675b5322330fab8e8de325f9"
     },
     {
       "id": "D006",
@@ -96,7 +96,7 @@
       "svg": "/mdvu/assets/diagrams/D006.svg",
       "sourceSha256": "fb69d30d351ea2e448cc83be9af74065bad34cf180622f86badb3a8cc710949e",
       "nativeSvgSha256": "79722bdf2e174d6edfcd5620fac7b4446ccbde8c18fd73a05839de8ef1eb7ceb",
-      "svgSha256": "556b8ad4337066fe33087d1ccd86db10bcd0728b984d50103d72e5c7c33ab39f"
+      "svgSha256": "4fe5deb30a550dbcdfcbcbe3e8dad14c213235a19d0cb7405a3878d64e3d4bc0"
     },
     {
       "id": "D007",
@@ -208,7 +208,7 @@
       "svg": "/mdvu/assets/diagrams/D013.svg",
       "sourceSha256": "5f2e12bcf7fc91ef3bfbcadb5f5ea0c583bde491cd0954ff68c0245bad906e26",
       "nativeSvgSha256": "16d660f34d91fa83023b12cb59767db0c880019b68abfb75c1872f7608921c34",
-      "svgSha256": "d8d96a9c566b9c8a17abe77b8f6d87ada914e87ab3cf9b78b39e8e0f0801272e"
+      "svgSha256": "5a483907bfb3f957adc1d42e10f9e1c76ddd6c936b8d0cad046d30a1cd510642"
     },
     {
       "id": "D014",
