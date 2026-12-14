@@ -257,8 +257,9 @@ def verified_observations(data, lang):
 def diagram_preview(case, lang):
     title = escape(case['title'][lang])
     label = ('Увеличить: ' if lang == 'ru' else 'Enlarge: ') + title
-    return (f'<a class="diagram-preview" href="{case["svg"]}" data-preview aria-haspopup="dialog" aria-label="{label}">'
-            f'<img src="{case["svg"]}" width="{round(case["width"])}" height="{round(case["height"])}" loading="lazy" alt="{title}">{preview_badge()}</a>')
+    url = f'{case["svg"]}?v={case["svgSha256"][:12]}'
+    return (f'<a class="diagram-preview" href="{url}" data-preview aria-haspopup="dialog" aria-label="{label}">'
+            f'<img src="{url}" width="{round(case["width"])}" height="{round(case["height"])}" loading="lazy" alt="{title}">{preview_badge()}</a>')
 
 
 def gallery_rows(cases):
