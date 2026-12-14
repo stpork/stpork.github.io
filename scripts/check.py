@@ -57,8 +57,11 @@ if gallery_proof:
 for case in gallery:
     svg = (ROOT/case['svg'].lstrip('/')).read_bytes()
     assert hashlib.sha256(svg).hexdigest() == case['svgSha256']
-    _, _, width, height = map(float, ET.fromstring(svg).attrib['viewBox'].split())
+    root = ET.fromstring(svg)
+    _, _, width, height = map(float, root.attrib['viewBox'].split())
     assert abs(width - case['width']) < .02 and abs(height - case['height']) < .02, case['id']
+    assert (float(root.attrib['width']), float(root.attrib['height'])) == (width, height), case['id']
+    assert {'width:100%', 'height:100vh'} <= set(root.attrib['style'].split(';')), case['id']
     assert hashlib.sha256(case['source'].encode()).hexdigest() == case['sourceSha256']
 
 seo_titles = set()
@@ -216,7 +219,9 @@ for lang in ('en','ru'):
         assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
-        assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
+        diagram_urls = {case['svg'] + '?v=' + case['svgSha256'][:12] for case in gallery}
+        assert {a['href'] for tag, a in page.tags if tag == 'a' and 'data-preview' in a} == diagram_urls
+        assert {a['src'] for tag, a in page.tags if tag == 'img' and '/diagrams/' in a.get('src', '')} == diagram_urls
         assert 'class="image-dialog"' in source
         assert (gallery_proof['workflow'] if gallery_proof else verification_url) in page.links
         assert f"MDVu {gallery_proof['version'] if gallery_proof else current['version']}" in source
