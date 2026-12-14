@@ -277,15 +277,10 @@ def gallery_rows(cases):
             rows.append((index, True, [case]))
         else:
             compact.append((index, case))
-    while compact:
-        index, first = compact.pop(0)
-        pair = [first]
-        if compact:
-            # Search nearby cards so related examples stay near one another.
-            match = min(range(min(8, len(compact))),
-                        key=lambda candidate: abs(preview_height(first) - preview_height(compact[candidate][1])))
-            pair.append(compact.pop(match)[1])
-        rows.append((index, False, pair))
+    compact.sort(key=lambda item: preview_height(item[1]))
+    for offset in range(0, len(compact), 2):
+        pair = sorted(compact[offset:offset + 2], key=lambda item: item[0])
+        rows.append((pair[0][0], False, [case for _, case in pair]))
     return sorted(rows, key=lambda row: row[0])
 
 

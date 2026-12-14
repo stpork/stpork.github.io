@@ -62,6 +62,8 @@ for case in gallery:
     assert abs(width - case['width']) < .02 and abs(height - case['height']) < .02, case['id']
     assert (float(root.attrib['width']), float(root.attrib['height'])) == (width, height), case['id']
     assert {'width:100%', 'height:100vh'} <= set(root.attrib['style'].split(';')), case['id']
+    for box in root.iter('{http://www.w3.org/2000/svg}foreignObject'):
+        assert len(box) and all(child.tag.startswith('{http://www.w3.org/1999/xhtml}') for child in box), case['id']
     assert hashlib.sha256(case['source'].encode()).hexdigest() == case['sourceSha256']
 
 seo_titles = set()

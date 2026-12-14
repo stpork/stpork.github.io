@@ -34,9 +34,9 @@
 .diagram-index{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .diagram-index a{padding:7px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .diagram-index a:hover{color:var(--blue);border-color:var(--blue)}
-.diagram-section + .diagram-section{margin-top:30px}
+.diagram-section + .diagram-section{margin-top:24px}
 .diagram-section>h2{font-size:clamp(24px,3vw,34px);margin-bottom:10px;scroll-margin-top:96px}
-.diagram-gallery,.diagram-row{display:grid;gap:12px;align-items:start}
+.diagram-gallery,.diagram-row{display:grid;gap:10px;align-items:start}
 .diagram-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .diagram-card header{padding:10px 54px 10px 14px;border-bottom:1px solid var(--line)}
 .diagram-card header span{display:block;font:11px/1.3 var(--mono);color:var(--muted)}
