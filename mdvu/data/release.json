@@ -1,30 +1,30 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "url": "https://github.com/stpork/mdvu/releases/latest",
   "packages": {
     "macos.dmg": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-macos.dmg",
-      "bytes": 5127672
+      "bytes": 5151527
     },
     "macos-arm64.zip": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-macos-arm64.zip",
-      "bytes": 3705441
+      "bytes": 3725972
     },
     "macos-universal.zip": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-macos-universal.zip",
-      "bytes": 4667041
+      "bytes": 4702692
     },
     "macos-x86_64.zip": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-macos-x86_64.zip",
-      "bytes": 3800378
+      "bytes": 3820584
     },
     "windows-x86_64.msi": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-windows-x86_64.msi",
-      "bytes": 4780032
+      "bytes": 4775936
     },
     "windows-x86_64.zip": {
       "url": "https://github.com/stpork/mdvu/releases/latest/download/mdvu-windows-x86_64.zip",
-      "bytes": 4338733
+      "bytes": 4332750
     }
   }
 }

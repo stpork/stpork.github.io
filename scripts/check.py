@@ -47,8 +47,18 @@ gallery_ids = {case['id'] for case in gallery}
 current = json.loads((ROOT/'mdvu/data/verification-2026-12-06.json').read_text())
 verification_url = '/mdvu/data/verification-2026-12-06.json'
 assert len(gallery_ids) == len(gallery)
+gallery_proof = gallery_data.get('catalogueVerification')
+if gallery_proof:
+    assert re.fullmatch(r'\d+\.\d+\.\d+', gallery_proof['version'])
+    assert re.fullmatch(r'[0-9a-f]{40}', gallery_proof['commit'])
+    assert re.fullmatch(r'https://github\.com/stpork/mdvu/actions/runs/\d+', gallery_proof['workflow'])
+    assert gallery_proof['rendered'] == {'macOS': len(gallery), 'Windows': len(gallery)}
+    assert gallery_proof['fixtureSha256'] == hashlib.sha256((ROOT/'mdvu/data/test-diagrams-current.md').read_bytes()).hexdigest()
 for case in gallery:
-    assert hashlib.sha256((ROOT/case['svg'].lstrip('/')).read_bytes()).hexdigest() == case['svgSha256']
+    svg = (ROOT/case['svg'].lstrip('/')).read_bytes()
+    assert hashlib.sha256(svg).hexdigest() == case['svgSha256']
+    _, _, width, height = map(float, ET.fromstring(svg).attrib['viewBox'].split())
+    assert abs(width - case['width']) < .02 and abs(height - case['height']) < .02, case['id']
     assert hashlib.sha256(case['source'].encode()).hexdigest() == case['sourceSha256']
 
 seo_titles = set()
@@ -197,13 +207,19 @@ for lang in ('en','ru'):
         assert current['releaseManifest'] in page.links and verification_url in page.links
     else:
         cards=[a for tag,a in page.tags if tag=='article' and 'diagram-card' in a.get('class','')]
-        assert {a["id"] for a in cards}==gallery_ids
+        assert {a["id"] for a in cards} == gallery_ids
+        assert {'#mermaid', '#plantuml', '#zenuml-graphviz'} <= set(page.links)
+        copy_targets = {attrs['data-copy-source'] for tag, attrs in page.tags if tag == 'button' and 'data-copy-source' in attrs}
+        assert copy_targets == {case_id + '-source' for case_id in gallery_ids} <= page.ids
+        for row_type, row in re.findall(r'<div class="diagram-row( diagram-row-wide)?">(.*?)(?=<div class="diagram-row|</section>)', source, re.S):
+            assert row.count('<article ') == (1 if row_type else 2), f'{rel}: unbalanced diagram row'
         assert page.meta['description'].startswith(f'{len(gallery)} ')
         assert len([a for tag,a in page.tags if tag=='img' and '/diagrams/' in a.get('src','')])==len(gallery)
         assert 'Source on GitHub' not in source
         assert sum(tag=='a' and 'data-preview' in a for tag,a in page.tags)==len(gallery)
         assert 'class="image-dialog"' in source
-        assert verification_url in page.links
+        assert (gallery_proof['workflow'] if gallery_proof else verification_url) in page.links
+        assert f"MDVu {gallery_proof['version'] if gallery_proof else current['version']}" in source
     assert not re.search(r'MDVu[^<\n]{0,20}\bpreview\b|\bpreview (?:verification|packages|results)\b|предварительн\w* сборк', source, re.I)
     assert '/mdvu/data/measurements.json' not in page.links
     assert all(removed not in source for removed in ['class="release"', 'class="enlarge"', 'proof-strip', 'size-section', 'measurement-cards', '37 × 2', 'warm scroll', 'тёплый скролл', 'Замеры', 'Less app.', 'Меньше лишнего.'])
@@ -213,7 +229,6 @@ for lang in ('en','ru'):
 ORIGIN = 'https://stpork.github.io'
 BASE = ORIGIN + '/mdvu'
 NS = {'sm':'http://www.sitemaps.org/schemas/sitemap/0.9', 'xhtml':'http://www.w3.org/1999/xhtml'}
-variants = {}
 expected_pages = {BASE+'/'+s:ROOT/('mdvu/'+s+'index.html') for s in ('','performance/','diagrams/','ru/','ru/performance/','ru/diagrams/')}
 robots = RobotFileParser()
 robots.parse((ROOT/'robots.txt').read_text().splitlines())
@@ -235,6 +250,8 @@ for entry in entries:
     assert parsed.scheme == 'https' and parsed.netloc == 'stpork.github.io'
     assert not parsed.query and not parsed.fragment
     date.fromisoformat(entry.findtext('sm:lastmod', namespaces=NS))
+    section = parsed.path.removeprefix('/mdvu/').removeprefix('ru/')
+    variants = {'en': f'{BASE}/{section}', 'ru': f'{BASE}/ru/{section}', 'x-default': f'{BASE}/{section}'}
     alternate_elements = entry.findall('xhtml:link', NS)
     assert len(alternate_elements) == len(variants)
     assert all(a.get('rel') == 'alternate' for a in alternate_elements)
@@ -244,11 +261,11 @@ for entry in entries:
     canonical = [a.get('href') for tag,a in page.tags if tag=='link' and a.get('rel')=='canonical']
     assert canonical == [loc], 'Sitemap URL must equal page canonical'
     html_alternates = {a.get('hreflang'):a.get('href') for tag,a in page.tags if tag=='link' and a.get('rel')=='alternate'}
-    assert html_alternates == alternates, 'HTML and sitemap hreflang must agree'
+    assert not html_alternates, 'Localized variants are declared once, in the sitemap'
     assert robots.can_fetch('Googlebot', loc)
     for directive in ('robots','googlebot'):
         assert 'noindex' not in page.meta.get(directive,'').lower()
-print('PASS sitemap: six indexable canonical pages; RU and Performance stay out of the main navigation')
+print('PASS sitemap: six indexable canonical pages with reciprocal English and Russian variants')
 # Old entry points must lead directly to the canonical route, without loops.
 for rel,target in [('index.html','/mdvu/'),('ru/index.html','/mdvu/ru/')]:
     source = (ROOT/rel).read_text()

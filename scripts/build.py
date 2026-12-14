@@ -261,15 +261,72 @@ def diagram_preview(case, lang):
             f'<img src="{case["svg"]}" width="{round(case["width"])}" height="{round(case["height"])}" loading="lazy" alt="{title}">{preview_badge()}</a>')
 
 
+def gallery_rows(cases):
+    """Keep wide diagrams readable and group compact cards by preview height."""
+    def preview_height(case):
+        width, height = case['width'], case['height']
+        image_height = min(290, height, 340 * height / width)
+        source_height = 30 + min(300, (case['source'].count('\n') + 3) * 18)
+        return max(108, image_height, source_height)
+
+    rows, compact = [], []
+    for index, case in enumerate(cases):
+        width, height = case['width'], case['height']
+        if width >= 1300 or (width >= 590 and width / height >= 1.85):
+            rows.append((index, True, [case]))
+        else:
+            compact.append((index, case))
+    while compact:
+        index, first = compact.pop(0)
+        pair = [first]
+        if compact:
+            # Search nearby cards so related examples stay near one another.
+            match = min(range(min(8, len(compact))),
+                        key=lambda candidate: abs(preview_height(first) - preview_height(compact[candidate][1])))
+            pair.append(compact.pop(match)[1])
+        rows.append((index, False, pair))
+    return sorted(rows, key=lambda row: row[0])
+
+
 def diagram_gallery(lang):
     def t(en, ru): return ru if lang == 'ru' else en
-    cards = []
-    for case in GALLERY['cases']:
-        title = case['title'][lang]
-        wide = ' diagram-wide' if case['width'] / case['height'] > 3.2 else ''
-        code = '```' + case['language'] + '\n' + case['source'] + '\n```'
-        cards.append(f'<article class="diagram-card{wide}" id="{case["id"]}"><header><span>{escape(case["engine"])} · {case["id"]}</span><h2>{escape(title)}</h2></header><div class="diagram-example"><pre tabindex="0" aria-label="{t("Source code", "Исходный код")}"><code>{escape(code)}</code></pre><figure>{diagram_preview(case, lang)}</figure></div></article>')
-    return '<div class="diagram-gallery">' + ''.join(cards) + '</div>'
+
+    def card(case, wide):
+        title = escape(case['title'][lang])
+        classes = 'diagram-card diagram-wide' if wide else 'diagram-card'
+        code = escape('```' + case['language'] + '\n' + case['source'] + '\n```')
+        source_label = t('Markdown source', 'Исходник Markdown')
+        copy_label = t('Copy', 'Копировать')
+        source_id = case['id'] + '-source'
+        return (
+            f'<article class="{classes}" id="{case["id"]}">'
+            f'<header><span>{escape(case["engine"])} · {case["id"]}</span><h3>{title}</h3></header>'
+            '<div class="diagram-example"><div class="diagram-source">'
+            f'<div class="diagram-source-tools"><span>{source_label}</span>'
+            f'<button type="button" class="diagram-copy" data-copy-source="{source_id}" aria-label="{copy_label} · {title}">'
+            f'{copy_label}</button></div>'
+            f'<pre tabindex="0" aria-label="{source_label}"><code id="{source_id}">{code}</code></pre>'
+            f'</div><figure>{diagram_preview(case, lang)}</figure></div></article>'
+        )
+
+    groups = (
+        ('mermaid', 'Mermaid', {'Mermaid', 'Mermaid / ELK'}),
+        ('plantuml', 'PlantUML', {'PlantUML'}),
+        ('zenuml-graphviz', 'ZenUML & Graphviz', {'ZenUML', 'Graphviz'}),
+    )
+    links, sections = [], []
+    for anchor, name, engines in groups:
+        label = escape(name)
+        links.append(f'<a href="#{anchor}">{label}</a>')
+        cases = [case for case in GALLERY['cases'] if case['engine'] in engines]
+        rows = []
+        for _, wide, group in gallery_rows(cases):
+            classes = 'diagram-row diagram-row-wide' if wide else 'diagram-row'
+            rows.append(f'<div class="{classes}">' + ''.join(card(case, wide) for case in group) + '</div>')
+        sections.append(f'<section class="diagram-section" aria-labelledby="{anchor}">'
+                        f'<h2 id="{anchor}">{label}</h2><div class="diagram-gallery">' + ''.join(rows) + '</div></section>')
+    nav_label = t('Diagram engines', 'Движки диаграмм')
+    return f'<nav class="diagram-index" aria-label="{nav_label}">' + ''.join(links) + '</nav>' + ''.join(sections)
 
 
 def diagram_demo(case_id, panel, lang):
@@ -437,8 +494,10 @@ Euler’s identity: <span class="code-blue">$e^&#123;i\\pi&#125; + 1 = 0$</span>
             content = '<section class="section container" id="performance"><h1 class="page-title">'+heading+'</h1>'+full_pass_observations(lang)+diagram_comparison(lang)+'</section>'
         else:
             count = len(GALLERY['cases'])
-            version = escape(CURRENT['version'])
-            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t(f'{count} examples verified in the published MDVu {version} release on macOS (WebKit) and Windows (WebView2).', f'{count} примеров проверены в опубликованной версии MDVu {version} на macOS (WebKit) и Windows (WebView2).')+'</p><p><a href="/mdvu/data/test-diagrams-current.md">'+t('Download the Markdown catalogue','Скачать каталог в Markdown')+' ↓</a></p><p>'+t('Open or drop standalone Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml), or Graphviz (.dot, .gv) sources. The offline PlantUML engine includes the built-in themes, C4 and ArchiMate. See the verification data for tested limits.', 'Открывайте или перетаскивайте файлы Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml) и Graphviz (.dot, .gv). Офлайн-движок PlantUML включает встроенные темы, C4 и ArchiMate. Проверенные ограничения перечислены в данных проверки.')+' <a href="/mdvu/data/verification-2026-12-06.json">'+t('Verification','Данные проверки')+'</a></p></div>'+diagram_gallery(lang)+'</section>'
+            proof = GALLERY.get('catalogueVerification', {})
+            version = escape(proof.get('version', CURRENT['version']))
+            verification_url = escape(proof.get('workflow', '/mdvu/data/verification-2026-12-06.json'))
+            content = '<section class="section gallery-page"><div class="page-heading"><h1 class="page-title">'+heading+'</h1><p>'+t(f'{count} examples verified in the published MDVu {version} release on macOS (WebKit) and Windows (WebView2).', f'{count} примеров проверены в опубликованной версии MDVu {version} на macOS (WebKit) и Windows (WebView2).')+'</p><p><a href="/mdvu/data/test-diagrams-current.md">'+t('Download the Markdown catalogue','Скачать каталог в Markdown')+' ↓</a></p><p>'+t('Open or drop standalone Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml), or Graphviz (.dot, .gv) sources. The offline PlantUML engine includes the built-in themes, C4 and ArchiMate. See the verification data for tested limits.', 'Открывайте или перетаскивайте файлы Mermaid (.mmd, .mermaid), PlantUML (.puml, .plantuml, .pu, .iuml, .wsd), ZenUML (.zenuml) и Graphviz (.dot, .gv). Офлайн-движок PlantUML включает встроенные темы, C4 и ArchiMate. Проверенные ограничения перечислены в данных проверки.')+' <a href="'+verification_url+'">'+t('Verification','Данные проверки')+'</a></p></div>'+diagram_gallery(lang)+'</section>'
         html = re.sub(r'(<main[^>]*>).*?(</main>)', lambda m: m[1]+content+m[2], html, flags=re.S)
         if section == 'performance':
             html = re.sub(r'<dialog .*?</dialog>', '', html, flags=re.S)
